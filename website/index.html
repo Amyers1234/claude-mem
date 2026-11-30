@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Orbit Northwest</title>
+<link rel="icon" type="image/png" href="assets/ringed-o.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav data-nav></nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Less busywork. <span>More time</span> for the good stuff.</h1>
+      <p class="lede">We help local businesses set up simple AI tools, connect the apps they already use and train their teams. Your people stay. The busywork goes.</p>
+      <div class="actions">
+        <a class="btn pink" href="contact.html">Let's talk</a>
+        <a class="btn ghost" href="automations.html">See what we set up</a>
+      </div>
+    </div>
+    <img class="planet" src="assets/planet-dark-bg.png" alt="" width="420" height="420">
+  </div>
+  <div class="horizon" aria-hidden="true"><div class="floor"></div></div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <h2>Three ways we help</h2>
+      <p>Pick one or all three. We start small, with whatever eats the most of your week.</p>
+    </div>
+    <div class="grid three">
+      <a class="card" href="automations.html"><div class="icon"></div><h3>Automations</h3><p>Helpers that answer email, send reminders and chase invoices, so your team doesn't have to.</p><div class="foot"><span class="link">Browse helpers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a class="card" href="dashboards.html"><div class="icon plum"></div><h3>Dashboards</h3><p>Your sales, bookings and reviews on one screen, pulled from the apps you already use.</p><div class="foot"><span class="link">See examples <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+      <a class="card" href="workshops.html"><div class="icon gold"></div><h3>Workshops</h3><p>Hands-on sessions in plain English. Bring your laptop and leave with something working.</p><div class="foot"><span class="link">Upcoming dates <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="band cream">
+  <div class="wrap">
+    <div class="row-head">
+      <div class="head"><h2>Your numbers, on one screen</h2><p>Sample dashboards we build for shops, salons and crews. Click any one to look around.</p></div>
+      <a class="btn soft" href="dashboards.html">All dashboards</a>
+    </div>
+    <div class="grid" id="dash-preview"></div>
+  </div>
+</section>
+
+<section class="band night">
+  <div class="wrap">
+    <div class="head"><h2>How it works</h2><p>No big project. No jargon. You stay in charge the whole way.</p></div>
+    <div class="steps">
+      <div class="step"><div class="icon"></div><h3>We have coffee</h3><p>You show us your week. We point out the two or three things a helper could take off your plate.</p></div>
+      <div class="step"><div class="icon"></div><h3>We set it up</h3><p>We connect the apps you already use. Most helpers are running within a week.</p></div>
+      <div class="step"><div class="icon"></div><h3>We show you how</h3><p>Your team learns it with us, then we stick around until it feels easy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="row-head">
+      <div class="head"><h2>Popular helpers</h2><p>Each one handles a chore you do every week. Click to see exactly what it does.</p></div>
+      <a class="btn soft" href="automations.html">All automations</a>
+    </div>
+    <div class="grid" id="auto-preview"></div>
+  </div>
+</section>
+
+<section class="band plum">
+  <div class="wrap cta-band">
+    <div><h2>Running a small business is a lot.</h2><p>Let's take a few things off your plate. Tell us what eats your week and we'll show you what a helper could do.</p></div>
+    <a class="btn pink" href="contact.html">Let's talk</a>
+  </div>
+</section>
+
+<footer data-footer></footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+{
+  document.getElementById("dash-preview").innerHTML = DASHBOARDS.slice(0, 3).map(dashCard).join("");
+  document.getElementById("auto-preview").innerHTML = AUTOMATIONS.slice(0, 3).map(autoCard).join("");
+  const icons = ["spark", "chart", "users"];
+  document.querySelectorAll(".grid.three .icon").forEach((el, i) => el.innerHTML = ic(icons[i]));
+  const steps = ["users", "wrench", "check"];
+  document.querySelectorAll(".step .icon").forEach((el, i) => el.innerHTML = ic(steps[i]));
+}
+</script>
+</body>
+</html>

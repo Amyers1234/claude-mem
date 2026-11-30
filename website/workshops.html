@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Workshops · Orbit Northwest</title>
+<link rel="icon" type="image/png" href="assets/ringed-o.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav data-nav></nav>
+<header class="hero small"><div class="grid-bg" aria-hidden="true"></div><div class="wrap">
+  <h1>Workshops</h1>
+  <p class="lede">Hands-on sessions in plain English. Bring your laptop, use your own email and calendar, and leave with something working.</p>
+</div></header>
+<section class="band"><div class="wrap">
+  <div class="grid" id="list" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))"></div>
+  <p class="note">Dates and places are samples for now.</p>
+</div></section>
+<section class="band cream tight"><div class="wrap cta-band">
+  <div><h2>Want one just for your team?</h2><p>We'll come to your shop and go at your team's pace.</p></div>
+  <a class="btn pink" href="contact.html#workshop">Book a team day</a>
+</div></section>
+<footer data-footer></footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+{
+document.getElementById("list").innerHTML = WORKSHOPS.map((w, i) => `<a class="card" href="contact.html#workshop">
+  <div class="icon ${["", "plum", "gold", "sherbet"][i % 4]}">${ic(["spark", "mail", "chart", "users"][i % 4])}</div>
+  <h3>${esc(w.name)}</h3><p>${esc(w.text)}</p>
+  <div class="apps"><span class="pill">${ic("calendar").replace("<svg", '<svg width="16" height="16"')} ${esc(w.when)}</span><span class="pill">${esc(w.where)}</span><span class="pill">${esc(w.length)}</span></div>
+  <div class="foot"><span class="link">Save a seat ${ic("arrow")}</span></div></a>`).join("");
+}
+</script>
+</body>
+</html>

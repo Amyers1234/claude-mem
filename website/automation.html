@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Automation · Orbit Northwest</title>
+<link rel="icon" type="image/png" href="assets/ringed-o.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav data-nav></nav>
+<header class="hero small"><div class="grid-bg" aria-hidden="true"></div><div class="wrap">
+  <a class="back" href="automations.html"></a>
+  <h1 id="a-title">Automation</h1>
+  <p class="lede" id="a-sum"></p>
+  <div class="apps" id="a-apps" style="margin-top:22px"></div>
+</div></header>
+<section class="band night tight" style="padding-top:0"><div class="wrap">
+  <div class="flow" id="a-flow"></div>
+</div></section>
+<section class="band"><div class="wrap split" style="align-items:start">
+  <div class="panel">
+    <h3>What you get</h3>
+    <ul class="checks" id="a-get"></ul>
+  </div>
+  <div style="display:grid;gap:20px">
+    <div class="facts" id="a-facts"></div>
+    <div class="panel"><h3>Want this one?</h3><p style="color:var(--basalt)">We'll walk you through it over coffee or a quick call, with your own apps.</p><a class="btn pink" id="a-cta" href="contact.html" style="justify-self:start">Ask about this helper</a></div>
+  </div>
+</div></section>
+<section class="band cream tight"><div class="wrap">
+  <div class="row-head"><div class="head"><h2>Pairs well with</h2></div><a class="btn soft" href="automations.html">See all</a></div>
+  <div class="grid" id="a-more"></div>
+</div></section>
+<footer data-footer></footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+{
+document.querySelector(".back").innerHTML = ic("back") + "All automations";
+const render = () => {
+  const a = AUTOMATIONS.find(x => x.id === location.hash.slice(1)) || AUTOMATIONS[0];
+  document.title = a.name + " · Orbit Northwest";
+  document.getElementById("a-title").textContent = a.name;
+  document.getElementById("a-sum").textContent = a.summary;
+  document.getElementById("a-apps").innerHTML = a.apps.map(x => `<span class="pill">${esc(x)}</span>`).join("");
+  const f = document.getElementById("a-flow"); f.style.setProperty("--n", a.steps.length);
+  f.innerHTML = a.steps.map(s => `<div class="stop"><div class="dot">${ic(s[0])}</div><h4>${esc(s[1])}</h4><p>${esc(s[2])}</p></div>`).join("");
+  document.getElementById("a-get").innerHTML = a.get.map(g => `<li>${ic("check")}<span>${esc(g)}</span></li>`).join("");
+  document.getElementById("a-facts").innerHTML = [["Saves each week", a.saves], ["Setup takes", a.setup], ["Type", a.cat]].map(x => `<div class="fact"><div class="k">${x[0]}</div><div class="v">${esc(x[1])}</div></div>`).join("");
+  document.getElementById("a-cta").href = "contact.html#" + a.id;
+  document.getElementById("a-more").innerHTML = AUTOMATIONS.filter(x => x !== a && (x.cat === a.cat || true)).sort((x, y) => (y.cat === a.cat) - (x.cat === a.cat)).slice(0, 3).map(autoCard).join("");
+  window.scrollTo(0, 0);
+};
+render(); addEventListener("hashchange", render);
+}
+</script>
+</body>
+</html>

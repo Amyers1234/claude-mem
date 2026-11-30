@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Dashboards · Orbit Northwest</title>
+<link rel="icon" type="image/png" href="assets/ringed-o.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav data-nav></nav>
+<header class="hero small"><div class="grid-bg" aria-hidden="true"></div><div class="wrap">
+  <h1>Dashboards</h1>
+  <p class="lede">Your sales, bookings, inbox and reviews on one screen. These are samples. Click any one to look around.</p>
+</div></header>
+<section class="band"><div class="wrap">
+  <div class="grid" id="list"></div>
+  <p class="note">Every dashboard shown uses sample numbers. Yours would pull from the apps you already use, like Square, QuickBooks and Google.</p>
+</div></section>
+<section class="band cream tight"><div class="wrap cta-band">
+  <div><h2>Want one built around your shop?</h2><p>Tell us which numbers you check every Monday. We'll put them on one screen.</p></div>
+  <a class="btn pink" href="contact.html">Let's talk</a>
+</div></section>
+<footer data-footer></footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+{
+document.getElementById("list").innerHTML = DASHBOARDS.map(dashCard).join("");
+}
+</script>
+</body>
+</html>

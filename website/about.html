@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>About · Orbit Northwest</title>
+<link rel="icon" type="image/png" href="assets/ringed-o.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav data-nav></nav>
+<header class="hero small"><div class="grid-bg" aria-hidden="true"></div><div class="wrap split">
+  <div>
+    <h1>The neighbor who's good with computers</h1>
+    <p class="lede">Orbit Northwest helps cafés, salons, shops and crews around Central Oregon spend less time on busywork. We set up simple tools, show your team how they work, and stick around until it feels easy.</p>
+  </div>
+  <img src="assets/logo-main-dark-bg.png" alt="Orbit Northwest logo" width="300" height="370" style="justify-self:center;width:min(300px,70%)">
+</div></header>
+<section class="band"><div class="wrap">
+  <div class="head"><h2>How we work</h2><p>A few promises we keep with every business we help.</p></div>
+  <div class="grid three" id="values"></div>
+</div></section>
+<section class="band cream"><div class="wrap split">
+  <div class="head" style="margin:0"><h2>Local, out in the open</h2><p>We're based in Bend and work with businesses across Central Oregon and the Pacific Northwest. We'll happily meet at your shop, or over coffee after a ski day.</p></div>
+  <div class="facts">
+    <div class="fact" style="background:#fff"><div class="k">Where</div><div class="v">Bend, OR</div></div>
+    <div class="fact" style="background:#fff"><div class="k">Who we help</div><div class="v">Small teams</div></div>
+    <div class="fact" style="background:#fff"><div class="k">Typical setup</div><div class="v">About a week</div></div>
+    <div class="fact" style="background:#fff"><div class="k">Your team</div><div class="v">Stays</div></div>
+  </div>
+</div></section>
+<section class="band plum"><div class="wrap cta-band">
+  <div><h2>Let's take a few things off your plate.</h2><p>Tell us about your week. We'll tell you, plainly, what we'd set up first.</p></div>
+  <a class="btn pink" href="contact.html">Let's talk</a>
+</div></section>
+<footer data-footer></footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const v = [["users", "", "People stay", "We take busywork off your team's plate. We never talk about replacing anyone."],
+  ["spark", "plum", "Plain words first", "No jargon. If a techy word comes up, we explain it the first time."],
+  ["clock", "gold", "Lead with time", "We talk about the hours you get back, not the tool that does it."],
+  ["check", "blush", "You're in charge", "Helpers draft and suggest. Nothing goes out until you say so."],
+  ["chart", "sherbet", "Real numbers", "We tell you what it does, how long setup takes and what it costs."],
+  ["pin", "", "Close by", "We're local, so a quick visit to fix something is no big deal."]];
+document.getElementById("values").innerHTML = v.map(x => `<div class="card"><div class="icon ${x[1]}">${ic(x[0])}</div><h3>${x[2]}</h3><p>${x[3]}</p></div>`).join("");
+}
+</script>
+</body>
+</html>

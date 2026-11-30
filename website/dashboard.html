@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Dashboard · Orbit Northwest</title>
+<link rel="icon" type="image/png" href="assets/ringed-o.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Serif+Display&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav data-nav></nav>
+<header class="hero small"><div class="grid-bg" aria-hidden="true"></div><div class="wrap">
+  <a class="back" href="dashboards.html"></a>
+  <h1 id="d-title">Dashboard</h1>
+  <p class="lede" id="d-sum"></p>
+</div></header>
+<section class="band" id="d-body"><div class="wrap">
+  <div class="kpis" id="d-kpis"></div>
+  <div class="dash-grid">
+    <div class="panel"><h3 id="d-head"></h3><p class="sub" id="d-chart-label"></p><div class="fig" id="d-chart"></div></div>
+    <div class="panel"><h3 id="d-bars-title"></h3><div class="bars" id="d-bars"></div></div>
+  </div>
+  <div class="panel" style="margin-top:20px"><h3 id="d-table-title"></h3><div class="scroll"><table id="d-table"></table></div></div>
+  <p class="note">Sample numbers for a made-up business, so you can see how it would look.</p>
+</div></section>
+<section class="band cream tight"><div class="wrap">
+  <div class="row-head"><div class="head"><h2>More dashboards</h2></div><a class="btn soft" href="dashboards.html">See all</a></div>
+  <div class="grid" id="d-more"></div>
+</div></section>
+<footer data-footer></footer>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+{
+const back = document.querySelector(".back"); back.innerHTML = ic("back") + "All dashboards";
+let chartEl = document.getElementById("d-chart");
+const render = () => {
+  const id = location.hash.slice(1);
+  const d = DASHBOARDS.find(x => x.id === id) || DASHBOARDS[0];
+  document.title = d.name + " · Orbit Northwest";
+  document.getElementById("d-title").textContent = d.name;
+  document.getElementById("d-sum").textContent = d.summary;
+  document.getElementById("d-head").textContent = d.headline;
+  document.getElementById("d-chart-label").textContent = d.series.label + ", last 12 weeks";
+  document.getElementById("d-kpis").innerHTML = d.kpis.map(k => `<div class="kpi"><span class="k">${esc(k[0])}</span><span class="v">${esc(k[1])}</span><span class="d${/^-/.test(k[2]) && !/reply|no-show|days|unpaid|waiting/i.test(k[0]) ? " down" : ""}">${esc(k[2])}</span></div>`).join("");
+  document.getElementById("d-bars-title").textContent = d.barsTitle;
+  const max = Math.max(...d.bars.map(b => b[1])), u = d.barUnit || "";
+  document.getElementById("d-bars").innerHTML = d.bars.map(b => `<div class="bar"><span>${esc(b[0])}</span><b>${b[1].toLocaleString()}${u}</b><div class="track"><div class="fill" style="width:${b[1] / max * 100}%"></div></div></div>`).join("");
+  document.getElementById("d-table-title").textContent = d.table.title;
+  const num = c => c > 0;
+  document.getElementById("d-table").innerHTML = `<thead><tr>${d.table.cols.map((c, i) => `<th${num(i) ? ' class="num"' : ""}>${esc(c)}</th>`).join("")}</tr></thead><tbody>${d.table.rows.map(r => `<tr>${r.map((c, i) => `<td${num(i) ? ' class="num"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  const fresh = chartEl.cloneNode(false); chartEl.replaceWith(fresh); chartEl = fresh;
+  lineChart(chartEl, d.series);
+  document.getElementById("d-more").innerHTML = DASHBOARDS.filter(x => x !== d).slice(0, 3).map(dashCard).join("");
+  window.scrollTo(0, 0);
+};
+render(); addEventListener("hashchange", render);
+}
+</script>
+</body>
+</html>
