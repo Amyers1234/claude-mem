@@ -1,7 +1,7 @@
 /* All the editable content for the site lives here.
    Dashboards and automations are sample content: change names, numbers and steps freely. */
 window.SITE = {
-  email: "hello@orbitnorthwest.com",
+  email: "hello@orbitnw.com",
   phone: "(541) 555-0142",
   area: "Bend, Central Oregon and the Pacific Northwest",
   nav: [
