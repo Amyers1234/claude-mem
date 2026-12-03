@@ -15,6 +15,24 @@ window.SITE = {
 
 window.DASHBOARDS = [
   {
+    id: "gouda-grounds-hq", name: "Gouda Grounds HQ", icon: "layers", tint: "gold",
+    who: "Landscaping and field crews",
+    live: "gouda-grounds-hq.html", image: "assets/gouda-grounds-hq.jpg",
+    summary: "A full office hub for a landscaping company: today's jobs, crew schedule, quotes from email, reminders and unpaid invoices.",
+    headline: "Everything the office checks each morning, on one screen",
+    kpis: [["Jobs today", "4", "4 crew booked"], ["Out today", "2", "Tony, Marcus"], ["Quote requests", "5", "from email"], ["Unpaid", "$8,290", "5 invoices"]],
+    pages: [
+      ["Today", "home", "Today's jobs, who's out, new quote requests and what needs your attention.", "home"],
+      ["Schedule", "calendar", "Who's working where this week. Move a job to another day or crew.", "schedule"],
+      ["Calendar", "calendar", "The whole month, with holidays and who's out each day.", "calendar"],
+      ["Time off", "users", "Crew call in sick or ask for days off, and you approve them.", "timeoff"],
+      ["Running over", "clock", "Jobs in progress compared against the time planned, so you can warn customers early.", "overrun"],
+      ["Quotes", "mail", "Builds quotes from customer emails. Big jobs get an in-person estimate instead.", "quotes"],
+      ["Reminders", "refresh", "Past customers due for seasonal work, with reminder emails drafted for you to check.", "reminders"],
+      ["Office", "dollar", "Unpaid invoices, messages to answer and equipment that needs fixing.", "office"]
+    ]
+  },
+  {
     id: "shop-sales", name: "Shop sales", icon: "chart", tint: "",
     who: "Retail shops and cafés",
     summary: "Daily sales, best sellers and busy hours in one place, pulled from your point of sale.",

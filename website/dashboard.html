@@ -16,15 +16,23 @@
   <a class="back" href="dashboards.html"></a>
   <h1 id="d-title">Dashboard</h1>
   <p class="lede" id="d-sum"></p>
+  <div class="actions left" id="d-open" hidden><a class="btn pink" id="d-open-btn" href="#">Try the live dashboard</a></div>
 </div></header>
 <section class="band" id="d-body"><div class="wrap">
   <div class="kpis" id="d-kpis"></div>
-  <div class="dash-grid">
+  <div id="d-live" hidden>
+    <div class="dash-grid" style="grid-template-columns:minmax(0,1fr)">
+      <div class="panel"><h3 id="d-live-head"></h3><p class="sub">Click the picture to open it. Everything inside is clickable, so look around.</p><a class="live-shot" id="d-shot"><img id="d-shot-img" alt="" width="1200" height="750"></a></div>
+    </div>
+    <div class="head"><h2>What's inside</h2><p>Each page has one job. Jump straight to any of them.</p></div>
+    <div class="grid" id="d-pages" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))"></div>
+  </div>
+  <div class="dash-grid" id="d-std">
     <div class="panel"><h3 id="d-head"></h3><p class="sub" id="d-chart-label"></p><div class="fig" id="d-chart"></div></div>
     <div class="panel"><h3 id="d-bars-title"></h3><div class="bars" id="d-bars"></div></div>
   </div>
-  <div class="panel"><h3 id="d-table-title"></h3><div class="scroll"><table id="d-table"></table></div></div>
-  <p class="note">Sample numbers for a made-up business, so you can see how it would look.</p>
+  <div class="panel" id="d-table-wrap"><h3 id="d-table-title"></h3><div class="scroll"><table id="d-table"></table></div></div>
+  <p class="note" id="d-note">Sample numbers for a made-up business, so you can see how it would look.</p>
 </div></section>
 <section class="band cream tight"><div class="wrap">
   <div class="row-head"><div class="head"><h2>More dashboards</h2></div><a class="btn soft" href="dashboards.html">See all</a></div>
@@ -43,6 +51,20 @@ const render = () => {
   document.title = d.name + " · Orbit Northwest";
   document.getElementById("d-title").textContent = d.name;
   document.getElementById("d-sum").textContent = d.summary;
+  const live = !!d.live, $ = id => document.getElementById(id);
+  $("d-open").hidden = !live; $("d-live").hidden = !live;
+  $("d-std").hidden = live; $("d-table-wrap").hidden = live;
+  $("d-note").textContent = live ? "A sample built for a made-up landscaping company. Changes you make in it stay in your browser only." : "Sample numbers for a made-up business, so you can see how it would look.";
+  document.getElementById("d-kpis").innerHTML = d.kpis.map(k => `<div class="kpi"><span class="k">${esc(k[0])}</span><span class="v">${esc(k[1])}</span><span class="d${/^-/.test(k[2]) && !/reply|no-show|days|unpaid|waiting/i.test(k[0]) ? " down" : ""}">${esc(k[2])}</span></div>`).join("");
+  if (live) {
+    $("d-open-btn").href = d.live; $("d-shot").href = d.live;
+    $("d-shot-img").src = d.image; $("d-shot-img").alt = d.name + " dashboard, Today page";
+    $("d-live-head").textContent = d.headline;
+    $("d-pages").innerHTML = d.pages.map((p, i) => `<a class="card" href="${d.live}#${p[3]}"><div class="icon ${["", "plum", "gold", "blush"][i % 4]}">${ic(p[1])}</div><h3>${esc(p[0])}</h3><p>${esc(p[2])}</p><div class="foot"><span class="link">Open ${ic("arrow")}</span></div></a>`).join("");
+    document.getElementById("d-more").innerHTML = DASHBOARDS.filter(x => x !== d).slice(0, 3).map(dashCard).join("");
+    window.scrollTo(0, 0);
+    return;
+  }
   document.getElementById("d-head").textContent = d.headline;
   document.getElementById("d-chart-label").textContent = d.series.label + ", last 12 weeks";
   document.getElementById("d-kpis").innerHTML = d.kpis.map(k => `<div class="kpi"><span class="k">${esc(k[0])}</span><span class="v">${esc(k[1])}</span><span class="d${/^-/.test(k[2]) && !/reply|no-show|days|unpaid|waiting/i.test(k[0]) ? " down" : ""}">${esc(k[2])}</span></div>`).join("");

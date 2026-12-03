@@ -27,6 +27,7 @@ const PATHS = {
   pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   wrench: '<path d="M14.5 5.5a4 4 0 0 0 4.8 5.2l-8.6 8.6a2 2 0 0 1-2.9-2.9l8.6-8.6"/>'
 };
+PATHS.home = '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>';
 const ic = n => `<svg viewBox="0 0 24 24" ${P} aria-hidden="true">${PATHS[n] || PATHS.spark}</svg>`;
 window.ic = ic;
 
@@ -65,8 +66,8 @@ const fmt = (v, u) => u === "$" ? "$" + Math.round(v).toLocaleString() : (Math.r
 
 window.dashCard = d => `<a class="card" href="dashboard.html#${d.id}">
   <div class="icon ${d.tint}">${ic(d.icon)}</div><h3>${esc(d.name)}</h3><p>${esc(d.summary)}</p>
-  <div class="spark">${spark(d.series.points, d.series.min)}</div>
-  <div class="foot"><span class="pill">${esc(d.who)}</span><span class="link">Open ${ic("arrow")}</span></div></a>`;
+  ${d.image ? `<div class="shot"><img src="${d.image}" alt="" loading="lazy" width="1200" height="750"></div>` : `<div class="spark">${spark(d.series.points, d.series.min)}</div>`}
+  <div class="foot"><span class="pill">${esc(d.who)}</span><span class="link">${d.live ? "Try it" : "Open"} ${ic("arrow")}</span></div></a>`;
 window.autoCard = a => `<a class="card" href="automation.html#${a.id}">
   <div class="icon ${a.tint}">${ic(a.icon)}</div><h3>${esc(a.name)}</h3><p>${esc(a.summary)}</p>
   <div class="foot"><span class="pill on">Saves ${esc(a.saves)} a week</span><span class="link">See how ${ic("arrow")}</span></div></a>`;
