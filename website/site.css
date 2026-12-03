@@ -107,7 +107,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 a.card h3{transition:color .2s}
 a.card:hover h3{color:var(--deep-pine)}
 .night a.card:hover h3{color:var(--teal)}
-a.card:hover .icon::after{border-color:var(--pink);box-shadow:0 0 14px rgba(248,3,145,.45);transform:rotate(-18deg) scale(1.06)}
+a.card:hover .icon::before,a.card:hover .icon::after{border-color:var(--pink);box-shadow:0 0 14px rgba(248,3,145,.45);transform:rotate(-18deg) scale(1.06)}
 a.card:hover .link svg{transform:translateX(4px)}
 .card h3{font-size:20px}
 .card p{color:var(--basalt);font-size:16px}
@@ -115,8 +115,12 @@ a.card:hover .link svg{transform:translateX(4px)}
 .night .card{color:var(--cream)}
 .night .card p{color:var(--cream);opacity:.78}
 .icon{position:relative;width:56px;height:56px;margin:6px 0 4px 10px;border-radius:50%;display:grid;place-items:center;background:var(--seafoam);color:var(--deep-pine)}
-.icon::after{content:"";position:absolute;inset:14px -12px;border:2px solid var(--teal);border-radius:50%;transform:rotate(-18deg);opacity:.85;transition:transform .3s,border-color .3s,box-shadow .3s;pointer-events:none}
-.icon svg{width:24px;height:24px}
+/* The orbit ring: the back half (::before) sits behind the planet, the front half (::after) passes in front of it. */
+.card,.step,.thanks{position:relative;z-index:0}
+.icon::before,.icon::after{content:"";position:absolute;inset:14px -12px;border:2px solid var(--teal);border-radius:50%;transform:rotate(-18deg);transition:transform .3s,border-color .3s,box-shadow .3s;pointer-events:none}
+.icon::before{z-index:-1}
+.icon::after{clip-path:inset(50% -24px -24px -24px)}
+.icon svg{position:relative;z-index:1;width:24px;height:24px}
 .icon.plum{background:var(--lavender);color:var(--plum)}
 .icon.gold{background:#DDE5D6;color:#1F4D3F}
 .icon.blush{background:var(--blush);color:#7a1647}
