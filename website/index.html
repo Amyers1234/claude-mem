@@ -141,8 +141,9 @@
   const build = () => {
     W = scene.clientWidth; H = scene.clientHeight; if (!W || !H) return;
     narrow = W < 520;
-    const pw = Math.min(W * (narrow ? 0.7 : 0.74), H * 0.9 * 840 / 701), ph = pw * 701 / 840;
-    const ix = (W - pw) / 2, iy = (H - ph) / 2;
+    const pw = Math.min(W * (narrow ? 0.72 : 0.76), H * 0.95 * 840 / 701), ph = pw * 701 / 840;
+    /* The artwork stands on the bottom edge of the scene, which sits right on the glowing horizon line */
+    const ix = (W - pw) / 2, iy = H - ph;
     scene.innerHTML = "";
     svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
     const mask = el("mask", { id: "behind-planet", maskUnits: "userSpaceOnUse", x: -W, y: -H, width: 3 * W, height: 3 * H });
@@ -150,7 +151,20 @@
       el("circle", { cx: ix + pw * PLANET.x, cy: iy + ph * PLANET.y, r: pw * PLANET.r, fill: "#000" }));
     const defs = el("defs", {}); defs.appendChild(mask);
     layer = el("g", {});
-    svg.append(defs, el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: ix, y: iy, width: pw, height: ph }), layer);
+    /* Setting it down: a soft teal glow where the mountains meet the grid, and a faint mirror image on the
+       grid floor that fades out a short way below the line */
+    const glow = el("radialGradient", { id: "base-glow" });
+    glow.append(el("stop", { offset: 0, "stop-color": "#05C6AF", "stop-opacity": 0.45 }), el("stop", { offset: 1, "stop-color": "#05C6AF", "stop-opacity": 0 }));
+    const fade = el("linearGradient", { id: "reflect-fade", gradientUnits: "userSpaceOnUse", x1: 0, y1: H, x2: 0, y2: H + ph * 0.32 });
+    fade.append(el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": 0.3 }), el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }));
+    const rmask = el("mask", { id: "reflect-mask", maskUnits: "userSpaceOnUse", x: 0, y: H, width: W, height: ph });
+    rmask.appendChild(el("rect", { x: 0, y: H, width: W, height: ph, fill: "url(#reflect-fade)" }));
+    defs.append(glow, fade, rmask);
+    const reflection = el("g", { mask: "url(#reflect-mask)" });
+    const mirrored = el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: ix, y: iy, width: pw, height: ph, transform: `translate(0 ${2 * H}) scale(1 -1)` });
+    reflection.appendChild(mirrored);
+    const baseGlow = el("ellipse", { cx: ix + pw * 0.5, cy: H - 2, rx: pw * 0.52, ry: pw * 0.07, fill: "url(#base-glow)" });
+    svg.append(defs, baseGlow, reflection, el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: ix, y: iy, width: pw, height: ph }), layer);
     nodes = ORBITS.map((o, i) => {
       o.cx = ix + pw * RING_C.x; o.cy = iy + ph * RING_C.y;
       o.rx = (o.rx0 ?? (o.rx0 = o.rx)) * pw; o.ry = (o.ry0 ?? (o.ry0 = o.ry)) * pw; o.th = o.tilt * Math.PI / 180;
