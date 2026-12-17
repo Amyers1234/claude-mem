@@ -54,6 +54,34 @@ if (foot) {
   <p class="small">© 2026 Orbit Northwest. AI help for everyday business. Dashboards and automations shown are samples.</p></div>`;
 }
 
+/* Header: clear over the starry hero, soft glass once the page scrolls */
+if (nav) {
+  const onScroll = () => nav.classList.toggle("scrolled", scrollY > 24);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+}
+
+/* Stars behind every inner-page hero, so the night sky runs all the way up behind the header */
+document.querySelectorAll(".hero").forEach(h => {
+  if (h.querySelector(".hx-stars")) return;
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const st = document.createElement("div"); st.className = "hx-stars"; st.setAttribute("aria-hidden", "true");
+  st.innerHTML = Array.from({ length: 46 }, (_, i) =>
+    `<i style="left:${(rnd() * 100).toFixed(2)}%;top:${(rnd() * 100).toFixed(2)}%;--s:${(1 + rnd() * 1.5).toFixed(1)}px;--d:${(rnd() * 6).toFixed(1)}s"${i % 4 ? "" : ' class="tw"'}></i>`).join("");
+  h.prepend(st);
+});
+
+/* One continuous page: where a dark section meets a light one, feather the edge into the cream */
+{
+  const parts = [...document.body.children].filter(e => /^(HEADER|SECTION|FOOTER)$/.test(e.tagName) && !e.hidden);
+  const dark = e => e.matches(".hx,.hero,.night,.plum,.footer");
+  parts.forEach((e, i) => {
+    if (!dark(e)) return;
+    const add = side => { const f = document.createElement("div"); f.className = "feather " + side; f.setAttribute("aria-hidden", "true"); e.appendChild(f); e.classList.add("has-f" + side); };
+    if (parts[i - 1] && !dark(parts[i - 1])) add("t");
+    if (parts[i + 1] && !dark(parts[i + 1])) add("b");
+  });
+}
+
 /* Small charts */
 const spark = (pts, min) => {
   const lo = min ?? Math.min(...pts), hi = Math.max(...pts), n = pts.length;

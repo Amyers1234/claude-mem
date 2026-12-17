@@ -81,7 +81,7 @@
   </div>
 </section>
 
-<section class="band night">
+<section class="band">
   <div class="wrap">
     <div class="head"><h2>How it works</h2><p>No big project and no jargon. You stay in charge the whole way.</p></div>
     <div class="flow" style="--n:3">
@@ -116,69 +116,81 @@
   document.querySelector(".hx-stars").innerHTML = Array.from({ length: 70 }, (_, i) =>
     `<i style="left:${(rnd() * 100).toFixed(2)}%;top:${(rnd() * 100).toFixed(2)}%;--s:${(1 + rnd() * 1.6).toFixed(1)}px;--d:${(rnd() * 6).toFixed(1)}s"${i % 4 ? "" : ' class="tw"'}></i>`).join("");
 
-  /* Orbit scene: the helpers ride the planet's own ring in the logo.
-     In the artwork the ring is an ellipse centred at 49.8% across and 53.5% down, 46.9% of the image width
-     across (half-width), 9% tall (half-height), tilted 20.7 degrees. The planet itself is a disc centred at 49.8% across,
-     54.6% down, radius 30.1% of the width. On the far half of the ring a helper is masked by that disc, so it
-     slides behind the planet's edge and comes back out the other side; on the near half it crosses in front. */
+  /* Orbit scene: four helpers, each on its own orbit around the logo planet.
+     The planet in the artwork is a disc centred at 49.8% across and 54.6% down, radius 30.1% of the image width.
+     Each orbit is an ellipse around that centre with its own size, tilt and speed (sizes are fractions of the
+     image width). The first one is the planet's painted ring itself. A faint line traces every orbit. On the far
+     half of an orbit the helper and its line are masked by the planet disc, so the helper slides behind the
+     planet and comes back out the other side; on the near half it crosses in front. */
   const scene = document.getElementById("scene");
   const NS = "http://www.w3.org/2000/svg";
-  const helpers = ["Email replies", "Booking reminders", "Invoice nudges", "Monday report"];
-  const SPEED = 0.14, RING = { x: 0.4979, y: 0.5354, rx: 0.4694, ry: 0.09, tilt: -20.7 * Math.PI / 180 };
   const PLANET = { x: 0.4976, y: 0.5464, r: 0.301 };
-  const cosT = Math.cos(RING.tilt), sinT = Math.sin(RING.tilt);
-  let W = 0, H = 0, ox = 0, oy = 0, rx = 0, ry = 0, narrow = false, svg, layer, nodes = [], phase = 0.5;
+  const ORBITS = [
+    { label: "Email replies",     color: "teal", hex: "#05C6AF", rx: 0.4694, ry: 0.090, tilt: -20.7, speed: 0.13, start: 0.4, cy: 0.5354 },
+    { label: "Booking reminders", color: "pink", hex: "#F90F8E", rx: 0.385,  ry: 0.150, tilt: -6,    speed: 0.19, start: 2.2 },
+    { label: "Invoice nudges",    color: "gold", hex: "#FBB341", rx: 0.505,  ry: 0.200, tilt: -34,   speed: 0.10, start: 3.9 },
+    { label: "Monday report",     color: "plum", hex: "#B58CC9", rx: 0.430,  ry: 0.255, tilt: 14,    speed: 0.15, start: 5.4 }
+  ];
+  let W = 0, H = 0, narrow = false, svg, layer, nodes = [], t0 = performance.now();
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const pt = (o, a) => { /* point on orbit o at angle a, plus its depth term sin(a) */
+    const x0 = o.rx * Math.cos(a), y0 = o.ry * Math.sin(a), c = Math.cos(o.th), s = Math.sin(o.th);
+    return [o.cx + x0 * c - y0 * s, o.cy + x0 * s + y0 * c];
+  };
+  const arc = (o, from, to) => { let d = ""; for (let k = 0; k <= 48; k++) { const [x, y] = pt(o, from + (to - from) * k / 48); d += (k ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); } return d; };
   const build = () => {
     W = scene.clientWidth; H = scene.clientHeight; if (!W || !H) return;
     narrow = W < 520;
-    const pw = Math.min(W * (narrow ? 0.78 : 0.8), H * 0.98 * 840 / 701), ph = pw * 701 / 840;
+    const pw = Math.min(W * (narrow ? 0.7 : 0.74), H * 0.9 * 840 / 701), ph = pw * 701 / 840;
     const ix = (W - pw) / 2, iy = (H - ph) / 2;
-    ox = ix + pw * RING.x; oy = iy + ph * RING.y; rx = pw * RING.rx; ry = pw * RING.ry;
     scene.innerHTML = "";
     svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
-    /* Mask that hides whatever is over the planet disc: used on the far half of the ring */
-    const mask = el("mask", { id: "behind-planet", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H });
-    mask.append(el("rect", { x: 0, y: 0, width: W, height: H, fill: "#fff" }),
+    const mask = el("mask", { id: "behind-planet", maskUnits: "userSpaceOnUse", x: -W, y: -H, width: 3 * W, height: 3 * H });
+    mask.append(el("rect", { x: -W, y: -H, width: 3 * W, height: 3 * H, fill: "#fff" }),
       el("circle", { cx: ix + pw * PLANET.x, cy: iy + ph * PLANET.y, r: pw * PLANET.r, fill: "#000" }));
     const defs = el("defs", {}); defs.appendChild(mask);
+    const backLines = el("g", { mask: "url(#behind-planet)", class: "orbit-lines" });
+    const frontLines = el("g", { class: "orbit-lines" });
     layer = el("g", {});
-    svg.append(defs, el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: ix, y: iy, width: pw, height: ph }), layer);
-    nodes = helpers.map((label, i) => {
-      const g = el("g", { class: "sat " + ["teal", "pink", "gold", "plum"][i] }); /* one brand color per helper */
+    svg.append(defs, backLines, el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: ix, y: iy, width: pw, height: ph }), frontLines, layer);
+    nodes = ORBITS.map((o, i) => {
+      o.cx = ix + pw * PLANET.x; o.cy = iy + ph * (o.cy0 ?? (o.cy0 = o.cy ?? PLANET.y));
+      o.rx = (o.rx0 ?? (o.rx0 = o.rx)) * pw; o.ry = (o.ry0 ?? (o.ry0 = o.ry)) * pw; o.th = o.tilt * Math.PI / 180;
+      /* The painted ring already shows the first orbit, so it gets no extra line */
+      if (i) {
+        backLines.appendChild(el("path", { d: arc(o, Math.PI, 2 * Math.PI), stroke: o.hex }));
+        frontLines.appendChild(el("path", { d: arc(o, 0, Math.PI), stroke: o.hex }));
+      }
+      const g = el("g", { class: "sat " + o.color });
       g.appendChild(el("circle", { r: 11, class: "halo" }));
       g.appendChild(el("circle", { r: 5.5, class: "core" }));
-      const tx = el("text", {}); tx.textContent = label; g.appendChild(tx);
-      const wrap = el("g", {}); wrap.appendChild(g); layer.appendChild(wrap); return g;
+      const tx = el("text", { x: 0, y: narrow ? 26 : 28, "text-anchor": "middle" }); tx.textContent = o.label; g.appendChild(tx);
+      const wrap = el("g", {}); wrap.appendChild(g); layer.appendChild(wrap);
+      return g;
     });
     scene.appendChild(svg);
     frame(performance.now());
   };
-  let last = performance.now();
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const frame = now => {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!reduce) phase += SPEED * dt;
+    const sec = reduce ? 0 : (now - t0) / 1000;
+    const zs = [];
     nodes.forEach((g, i) => {
-      const a = phase + i * Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
-      const x0 = rx * c, y0 = ry * s, x = ox + x0 * cosT - y0 * sinT, y = oy + x0 * sinT + y0 * cosT;
-      /* The far half (s < 0) is masked by the planet. The switch happens at the ring's tips, which sit well
-         outside the planet, so nothing pops. A little perspective: smaller and softer at the back. */
-      const depth = (s + 1) / 2, k = 0.78 + 0.22 * depth;
+      const o = ORBITS[i], a = o.start + o.speed * sec, s = Math.sin(a);
+      const [x, y] = pt(o, a);
+      /* Far half (sin < 0) is masked by the planet; the switch happens at the orbit's tips, outside the planet.
+         A little perspective: smaller and softer at the back. */
+      const depth = (s + 1) / 2, k = 0.76 + 0.24 * depth;
       g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`);
-      g.style.opacity = (0.7 + 0.3 * depth).toFixed(3);
-      /* The mask sits on an untransformed wrapper so it stays in scene coordinates */
+      g.style.opacity = (0.65 + 0.35 * depth).toFixed(3);
       if (s < 0) g.parentNode.setAttribute("mask", "url(#behind-planet)"); else g.parentNode.removeAttribute("mask");
-      /* Keep the nearest helper drawn on top */
-      g.dataset.z = s;
-      /* Names sit centred just below each helper */
-      const tx = g.lastChild;
-      tx.setAttribute("x", 0); tx.setAttribute("y", narrow ? 26 : 28); tx.setAttribute("text-anchor", "middle");
+      zs.push([s, g.parentNode]);
     });
+    /* Nearest helper on top */
+    const order = zs.sort((p, q) => p[0] - q[0]).map(z => z[1]);
+    if (order.some((w, i) => layer.children[i] !== w)) order.forEach(w => layer.appendChild(w));
   };
-  const order = () => nodes.slice().sort((a, b) => a.dataset.z - b.dataset.z).forEach(g => layer.appendChild(g.parentNode));
-  let tick = 0;
-  const loop = now => { if (svg) { frame(now); if (++tick % 15 === 0) order(); } requestAnimationFrame(loop); };
+  const loop = now => { if (svg) frame(now); requestAnimationFrame(loop); };
   const sceneRO = new ResizeObserver(build); sceneRO.observe(scene);
   if (!reduce) requestAnimationFrame(loop);
 }

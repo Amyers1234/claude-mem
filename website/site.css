@@ -16,7 +16,7 @@
   --f-display:"Lora",Georgia,"Times New Roman",serif;
   --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-serif:"Lora",Georgia,"Times New Roman",serif;
-  --glow:0 0 0 1px var(--teal),0 0 18px rgba(2,201,179,.35);
+  --glow:0 0 0 1.5px var(--teal),0 0 22px 3px rgba(2,201,179,.6),0 0 54px 6px rgba(2,201,179,.3);
   --r:22px; --max:1180px;
   --gut-l:max(5vw,16px,env(safe-area-inset-left,0px));
   --gut-r:max(5vw,16px,env(safe-area-inset-right,0px));
@@ -33,7 +33,8 @@ img{display:block;max-width:100%;height:auto}
 .wrap{max-width:var(--max);margin:0 auto}
 .band{padding-block:clamp(56px,8vw,104px);padding-left:var(--gut-l);padding-right:var(--gut-r)}
 .band.night{background:var(--ink);color:var(--cream)}
-.band.cream{background:var(--mist)}
+.band.cream{background:transparent}
+.band,.hero,.hx,.footer{position:relative}
 .band.plum{background:var(--plum);color:var(--cream)}
 .band.tight{padding-block:clamp(40px,5vw,64px)}
 .head{display:grid;gap:14px;max-width:60ch;margin-bottom:clamp(28px,4vw,44px)}
@@ -49,7 +50,7 @@ img{display:block;max-width:100%;height:auto}
 /* Primary button: cream on dark sections, ink on light ones, with a thin teal glow on hover */
 .btn.pink{background:var(--ink);color:var(--cream)}
 .btn.pink:hover{box-shadow:var(--glow)}
-.night .btn.pink,.plum .btn.pink,.hero .btn.pink,.hx .btn.pink,.closing .btn.pink{background:var(--cream);color:var(--ink)}
+.night .btn.pink,.plum .btn.pink,.hero .btn.pink,.hx .btn.pink{background:var(--cream);color:var(--ink)}
 .btn.teal{background:var(--teal);color:var(--ink)}
 .btn.ghost{background:rgba(251,243,226,.1);color:var(--cream)}
 .btn.ghost:hover{background:rgba(251,243,226,.18)}
@@ -61,7 +62,9 @@ img{display:block;max-width:100%;height:auto}
 
 /* Nav */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:60}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(1,26,27,.9);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);color:var(--cream);padding-left:var(--gut-l);padding-right:var(--gut-r)}
+/* The header floats over the starry hero with no bar of its own; once you scroll it picks up a soft smoked-glass backing so it stays readable */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;margin-bottom:-68px;background:transparent;transition:background .35s,-webkit-backdrop-filter .35s,backdrop-filter .35s;color:var(--cream);padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.nav.scrolled,.nav.open{background:rgba(2,33,33,.86);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px)}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .nav .brand img{height:46px;width:auto}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0}
@@ -84,7 +87,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 
 /* Hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(90% 70% at 78% 30%,#08302F 0%,#022121 55%,#011818 100%);color:var(--cream);padding:clamp(48px,7vw,96px) var(--gut-r) 0 var(--gut-l)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(90% 70% at 78% 30%,#08302F 0%,#022121 55%,#011818 100%);color:var(--cream);padding:calc(68px + clamp(48px,7vw,96px)) var(--gut-r) 0 var(--gut-l)}
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,6vw,96px);align-items:center;padding-block:clamp(16px,3vw,40px)}
 .hero h1{font-size:clamp(40px,5.6vw,74px);font-weight:500;line-height:1.06;letter-spacing:-.015em}
 .hero h1 em{font-style:italic;font-weight:500;color:var(--seafoam)}
@@ -217,7 +220,8 @@ td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-n
 .flow .stop{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;gap:10px}
 .flow .dot{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--teal);box-shadow:0 0 0 6px var(--ink),var(--glow)}
 .flow .dot svg{width:26px;height:26px}
-.flow h4{font:600 16px var(--f-body);color:var(--cream)}
+.flow h4{font:600 16px var(--f-body);color:inherit}
+.band:not(.night) .flow .dot{box-shadow:0 0 0 6px var(--cream),var(--glow)}
 .flow p{font-size:15px;opacity:.75;max-width:26ch}
 @media(max-width:720px){.flow{grid-template-columns:1fr;gap:28px}.flow::before{left:31px;right:auto;top:20px;bottom:20px;width:2px;height:auto}.flow .stop{grid-template-columns:64px minmax(0,1fr);justify-items:start;text-align:left;column-gap:18px}.flow .dot{grid-row:span 2}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px}
@@ -255,7 +259,7 @@ a.card:hover .shot img{transform:scale(1.02)}
 .hero .actions.left{margin-top:28px}
 
 /* ---------- Home page ---------- */
-.hx{position:relative;overflow:hidden;color:var(--cream);background:radial-gradient(70% 80% at 72% 42%,#0A3433 0%,#03201F 45%,#011516 100%);padding:clamp(40px,6vw,88px) var(--gut-r) 0 var(--gut-l)}
+.hx{position:relative;overflow:hidden;color:var(--cream);background:radial-gradient(70% 80% at 72% 42%,#0A3433 0%,#03201F 45%,#011516 100%);padding:calc(68px + clamp(40px,6vw,88px)) var(--gut-r) 0 var(--gut-l)}
 .hx-stars{position:absolute;inset:0;pointer-events:none}
 .hx-stars i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#FCF4E3;opacity:.35}
 .hx-stars i.tw{animation:twinkle 5s ease-in-out infinite;animation-delay:var(--d)}
@@ -275,6 +279,7 @@ a.card:hover .shot img{transform:scale(1.02)}
 .orbit-scene{position:relative;height:clamp(340px,38vw,540px);animation:fadein 1.4s .2s both}
 @keyframes fadein{from{opacity:0}}
 .orbit-scene svg{position:absolute;inset:0;overflow:visible}
+.orbit-lines path{fill:none;stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round;opacity:.8}
 .sat .core{stroke:#FCF4E3;stroke-width:1.5px}
 .sat.teal .core{fill:#05C6AF}.sat.teal .halo{fill:rgba(5,198,175,.28)}
 .sat.pink .core{fill:#F90F8E}.sat.pink .halo{fill:rgba(249,15,142,.28)}
@@ -297,7 +302,7 @@ a.card:hover .shot img{transform:scale(1.02)}
 .services-head p{font-size:18px;color:var(--basalt);max-width:40ch}
 .services-head .btn{margin-top:8px}
 .service-list{display:grid;gap:8px}
-.svc{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding:26px 22px;border-radius:22px;transition:background .25s}
+.svc{position:relative;z-index:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;padding:26px 22px;border-radius:22px;transition:background .25s}
 .svc:hover{background:var(--mist)}
 .svc h3{font-size:24px}
 .svc p{color:var(--basalt);margin-top:6px}
@@ -323,5 +328,23 @@ a.card:hover .shot img{transform:scale(1.02)}
 .device img{width:100%}
 @media(max-width:860px){.show-grid{grid-template-columns:1fr}.device{transform:none}}
 
-.closing{background:var(--mist)}
+.closing{background:transparent}
 .home .flow h4{font-family:var(--f-display);font-size:20px;font-weight:600}
+
+/* Seamless page: dark sections melt into the cream around them instead of ending in a hard edge.
+   site.js adds a .feather at the top and/or bottom of a dark section wherever it meets a light one. */
+.feather{position:absolute;left:0;right:0;height:clamp(90px,12vw,170px);pointer-events:none;z-index:1}
+.feather.b{bottom:-1px;background:linear-gradient(to bottom,rgba(4,60,58,0),rgba(6,78,74,.35) 26%,rgba(52,128,118,.55) 48%,rgba(150,190,172,.75) 68%,rgba(226,232,212,.93) 86%,var(--cream))}
+.feather.t{top:-1px;background:linear-gradient(to top,rgba(4,60,58,0),rgba(6,78,74,.35) 26%,rgba(52,128,118,.55) 48%,rgba(150,190,172,.75) 68%,rgba(226,232,212,.93) 86%,var(--cream))}
+.has-fb{padding-bottom:calc(clamp(56px,8vw,104px) + clamp(60px,8vw,110px))}
+.has-ft{padding-top:calc(clamp(56px,8vw,104px) + clamp(60px,8vw,110px))}
+.hero.has-fb{padding-bottom:calc(clamp(40px,6vw,72px) + clamp(60px,8vw,110px))}
+.hx.has-fb{padding-bottom:clamp(40px,6vw,90px)}
+.footer.has-ft{padding-top:calc(clamp(48px,6vw,72px) + clamp(60px,8vw,110px))}
+.band>.wrap,.hero>.wrap,.footer>.wrap{position:relative;z-index:2}
+/* Stars on every dark hero, reaching up behind the header */
+.hero .hx-stars{z-index:0}
+/* Main color first: icons are teal, secondary colors stay for small accents */
+.icon.plum,.icon.gold,.icon.blush,.icon.sherbet{background:#05C6AF}
+.plum>.feather.b{background:linear-gradient(to bottom,rgba(74,47,87,0),rgba(120,90,130,.45) 45%,rgba(214,200,206,.88) 80%,var(--cream))}
+.plum>.feather.t{background:linear-gradient(to top,rgba(74,47,87,0),rgba(120,90,130,.45) 45%,rgba(214,200,206,.88) 80%,var(--cream))}
