@@ -63,8 +63,8 @@ if (nav) {
 /* Hand-drawn night: the logo is inked by hand, so the sky and the grid floor are too.
    inkStars: little uneven ink flecks instead of perfect dots.
    drawFloor: a perspective grid whose lines are drawn as slightly wobbly strokes of varying weight, roughened
-   by an SVG filter so the edges look inked, with a hand-drawn horizon line. The cross lines drift slowly toward
-   you. Used under the planet on the home page and along the bottom of every inner-page header. */
+   by an SVG filter so the edges look inked, with a hand-drawn horizon line. The cross lines drift very slowly toward
+   you; they keep their own fixed wobble (the roughening filter stays on the still lines only) so nothing shimmers. Used under the planet on the home page and along the bottom of every inner-page header. */
 window.inkStars = (n, rnd) => Array.from({ length: n }, (_, i) => {
   const s = 1.2 + rnd() * 1.8, r = () => (35 + rnd() * 30).toFixed(0);
   return `<i style="left:${(rnd() * 100).toFixed(2)}%;top:${(rnd() * 100).toFixed(2)}%;--s:${s.toFixed(1)}px;--d:${(rnd() * 6).toFixed(1)}s;` +
@@ -103,20 +103,20 @@ window.drawFloor = (host, { line = true, vanish = 1.25, rows = 10, gapX = 96, op
     svg.innerHTML = `<defs><filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
       <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".35" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
       <mask id="${id}m"><rect width="${W}" height="${H}" fill="url(#${id}f)"/></mask></defs>
-      <g filter="url(#${id})" mask="url(#${id}m)" fill="none" stroke="#05C6AF" stroke-linecap="round" opacity="${opacity}"><g>${rails}</g><g class="cross"></g></g>` +
+      <g mask="url(#${id}m)" fill="none" stroke="#05C6AF" stroke-linecap="round" opacity="${opacity}"><g filter="url(#${id})">${rails}</g><g class="cross"></g></g>` +
       (line ? `<g filter="url(#${id})" fill="none" stroke-linecap="round"><path d="${wob(-10, 1.5, W + 10, 1.5, 999, 1.2)}" stroke="#05C6AF" stroke-width="7" opacity=".18"/><path d="${wob(-10, 1.5, W + 10, 1.5, 999, 1.2)}" stroke="#2FE0C9" stroke-width="1.8" opacity=".85"/></g>` : "");
     cross = svg.querySelector(".cross");
     frame(performance.now());
   };
   const frame = now => {
     if (!cross) return;
-    const ph = reduce ? 0.35 : ((now - t0) / 1000 * 0.12) % 1, V = H * vanish, cx = W / 2;
+    const ph = reduce ? 0.35 : ((now - t0) / 1000 * 0.045) % 1, V = H * vanish, cx = W / 2;
     let d = "";
     for (let n = 0; n < rows; n++) {
       const z = n + 1 - ph; if (z <= 0.15) continue;
       const y = H * (1.15 / (z * 0.55 + 0.6)) - H * 0.16; if (y < 2 || y > H) continue;
       const half = (W * 0.5 + 2 * gapX) * (y + V) / (H + V) * 1.6;
-      const lineId = Math.floor((now - t0) / 1000 * 0.12 + 1e-6) * 1 + n; /* identity moves with the line */
+      const lineId = Math.floor((now - t0) / 1000 * 0.045 + 1e-6) * 1 + n; /* identity moves with the line */
       d += `<path d="${wob(cx - half, y, cx + half, y, reduce ? n : lineId, 1 + 2.2 * y / H)}" stroke-width="${(0.7 + (0.9 + hash(lineId, 3) * 0.8) * y / H).toFixed(2)}"/>`;
     }
     cross.innerHTML = d;
