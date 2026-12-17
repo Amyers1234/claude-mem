@@ -12,60 +12,66 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body class="home">
 <nav data-nav></nav>
 
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Less busywork.<br>More time for <em>the good stuff.</em></h1>
-      <p class="lede">We help local businesses set up simple AI tools, connect the apps they already use and train their teams. Your people stay. The busywork goes.</p>
+<!-- Hero: your business at the center, with helpers quietly orbiting it -->
+<header class="hx">
+  <div class="hx-stars" aria-hidden="true"></div>
+  <div class="hx-grid wrap">
+    <div class="hx-copy">
+      <h1><span class="ln">Less busywork.</span><span class="ln">More time for</span><span class="ln"><em>the good stuff.</em></span></h1>
+      <p class="lede">We set up simple AI helpers for local businesses, connect the apps you already use and train your team. Your people stay. The busywork goes.</p>
       <div class="actions">
-        <a class="btn pink" href="contact.html">Let's talk</a>
+        <a class="btn pink" href="contact.html">Book a free call</a>
         <a class="text-link" href="automations.html">See what we set up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <img class="planet" src="assets/orbit-nw-icon-dark-bg.png" alt="" width="840" height="701">
+    <div class="orbit-scene" id="scene" role="img" aria-label="The Orbit planet with four helpers circling it: email replies, booking reminders, invoice nudges and a Monday report"></div>
   </div>
   <div class="horizon" aria-hidden="true"><div class="floor"></div></div>
 </header>
 
-<section class="band">
+<section class="tools">
   <div class="wrap">
-    <div class="head">
-      <h2>Three ways we help</h2>
-      <p>Pick one or all three. We start small, with whatever eats the most of your week.</p>
+    <p>Works with the apps you already use</p>
+    <ul>
+      <li>Gmail</li><li>Outlook</li><li>Google Calendar</li><li>Square</li><li>QuickBooks</li><li>Shopify</li><li>Canva</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap services">
+    <div class="services-head">
+      <h2>Three ways we take things off your plate</h2>
+      <p>Start with whatever eats the most of your week. Most helpers are running within days, and your team learns them with us.</p>
+      <a class="btn pink" href="contact.html">Talk it through</a>
     </div>
-    <div class="grid three">
-      <a class="card" href="automations.html"><div class="icon"></div><h3>Automations</h3><p>Helpers that answer email, send reminders and chase invoices, so your team doesn't have to.</p><div class="foot"><span class="link">Browse helpers <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-      <a class="card" href="dashboards.html"><div class="icon plum"></div><h3>Dashboards</h3><p>Your sales, bookings and reviews on one screen, pulled from the apps you already use.</p><div class="foot"><span class="link">See examples <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
-      <a class="card" href="workshops.html"><div class="icon gold"></div><h3>Workshops</h3><p>Hands-on sessions in plain English. Bring your laptop and leave with something working.</p><div class="foot"><span class="link">Upcoming dates <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+    <div class="service-list">
+      <a class="svc" href="automations.html"><div class="icon"></div><div><h3>Automations</h3><p>Helpers that draft email replies, send reminders and chase invoices, so your team doesn't have to.</p></div><span class="go" aria-hidden="true"></span></a>
+      <a class="svc" href="dashboards.html"><div class="icon plum"></div><div><h3>Dashboards</h3><p>Sales, bookings, jobs and reviews on one screen, pulled from the apps you already use.</p></div><span class="go" aria-hidden="true"></span></a>
+      <a class="svc" href="workshops.html"><div class="icon gold"></div><div><h3>Workshops</h3><p>Hands-on sessions in plain English. Bring your laptop and leave with something working.</p></div><span class="go" aria-hidden="true"></span></a>
     </div>
+  </div>
+</section>
+
+<section class="band night showcase">
+  <div class="wrap show-grid">
+    <div class="show-copy">
+      <h2>Your whole business, on one screen</h2>
+      <p>Here's a dashboard we built for a landscaping company: today's jobs, who's out, new quotes from email and unpaid invoices. Click in and look around.</p>
+      <a class="btn pink" href="gouda-grounds-hq.html">Open the live example</a>
+      <ul class="show-list" id="show-list"></ul>
+    </div>
+    <a class="device" href="gouda-grounds-hq.html" aria-label="Open the Gouda Grounds HQ example dashboard">
+      <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img src="assets/gouda-grounds-hq.jpg" alt="Gouda Grounds HQ dashboard showing today's jobs, crew out, quote requests and unpaid invoices" width="1200" height="750">
+    </a>
   </div>
 </section>
 
 <section class="band cream">
-  <div class="wrap">
-    <div class="row-head">
-      <div class="head"><h2>Your numbers, on one screen</h2><p>Sample dashboards we build for shops, salons and crews. Click any one to look around.</p></div>
-      <a class="btn soft" href="dashboards.html">All dashboards</a>
-    </div>
-    <div class="grid" id="dash-preview"></div>
-  </div>
-</section>
-
-<section class="band night">
-  <div class="wrap">
-    <div class="head"><h2>How it works</h2><p>No big project. No jargon. You stay in charge the whole way.</p></div>
-    <div class="steps">
-      <div class="step"><div class="icon"></div><h3>We have coffee</h3><p>You show us your week. We point out the two or three things a helper could take off your plate.</p></div>
-      <div class="step"><div class="icon"></div><h3>We set it up</h3><p>We connect the apps you already use. Most helpers are running within a week.</p></div>
-      <div class="step"><div class="icon"></div><h3>We show you how</h3><p>Your team learns it with us, then we stick around until it feels easy.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
   <div class="wrap">
     <div class="row-head">
       <div class="head"><h2>Popular helpers</h2><p>Each one handles a chore you do every week. Click to see exactly what it does.</p></div>
@@ -75,10 +81,21 @@
   </div>
 </section>
 
-<section class="band plum">
+<section class="band night">
+  <div class="wrap">
+    <div class="head"><h2>How it works</h2><p>No big project and no jargon. You stay in charge the whole way.</p></div>
+    <div class="flow" style="--n:3">
+      <div class="stop"><div class="dot" data-i="users"></div><h4>We have coffee</h4><p>You show us your week. We point out the two or three things a helper could take off your plate.</p></div>
+      <div class="stop"><div class="dot" data-i="wrench"></div><h4>We set it up</h4><p>We connect the apps you already use. Most helpers are running within a week.</p></div>
+      <div class="stop"><div class="dot" data-i="check"></div><h4>We show you how</h4><p>Your team learns it with us, then we stick around until it feels easy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band closing">
   <div class="wrap cta-band">
-    <div><h2>Running a small business is a lot.</h2><p>Let's take a few things off your plate. Tell us what eats your week and we'll show you what a helper could do.</p></div>
-    <a class="btn pink" href="contact.html">Let's talk</a>
+    <div><h2>Running a small business is a lot.</h2><p>Tell us what eats your week, and we'll tell you plainly what we'd set up first.</p></div>
+    <a class="btn pink" href="contact.html">Book a free call</a>
   </div>
 </section>
 
@@ -87,12 +104,75 @@
 <script src="site.js"></script>
 <script>
 {
-  document.getElementById("dash-preview").innerHTML = DASHBOARDS.slice(0, 3).map(dashCard).join("");
   document.getElementById("auto-preview").innerHTML = AUTOMATIONS.slice(0, 3).map(autoCard).join("");
-  const icons = ["spark", "chart", "users"];
-  document.querySelectorAll(".grid.three .icon").forEach((el, i) => el.innerHTML = ic(icons[i]));
-  const steps = ["users", "wrench", "check"];
-  document.querySelectorAll(".step .icon").forEach((el, i) => el.innerHTML = ic(steps[i]));
+  document.querySelectorAll(".svc .icon").forEach((el, i) => el.innerHTML = ic(["spark", "chart", "users"][i]));
+  document.querySelectorAll(".svc .go").forEach(el => el.innerHTML = ic("arrow"));
+  document.querySelectorAll(".flow .dot").forEach(el => el.innerHTML = ic(el.dataset.i));
+  document.getElementById("show-list").innerHTML = DASHBOARDS.filter(d => !d.live).slice(0, 4)
+    .map(d => `<li><a href="dashboard.html#${d.id}">${esc(d.name)}${ic("arrow")}</a></li>`).join("");
+
+  /* Starfield: a few fixed points, some of which twinkle */
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  document.querySelector(".hx-stars").innerHTML = Array.from({ length: 70 }, (_, i) =>
+    `<i style="left:${(rnd() * 100).toFixed(2)}%;top:${(rnd() * 100).toFixed(2)}%;--s:${(1 + rnd() * 1.6).toFixed(1)}px;--d:${(rnd() * 6).toFixed(1)}s"${i % 4 ? "" : ' class="tw"'}></i>`).join("");
+
+  /* Orbit scene: four helpers circle the planet. Back halves pass behind it, front halves in front. */
+  const scene = document.getElementById("scene");
+  const NS = "http://www.w3.org/2000/svg";
+  const helpers = [
+    { label: "Email replies", k: 0.74, speed: 0.15, t: 1.0 },
+    { label: "Booking reminders", k: 0.9, speed: 0.11, t: 2.3, spark: true },
+    { label: "Invoice nudges", k: 1.06, speed: 0.085, t: 0.2 },
+    { label: "Monday report", k: 1.22, speed: 0.065, t: 3.9 }
+  ];
+  const tilt = -14 * Math.PI / 180, cosT = Math.cos(tilt), sinT = Math.sin(tilt), squash = 0.36;
+  let W = 0, H = 0, cx = 0, cy = 0, R = 0, svg, back, front, nodes = [];
+  const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const build = () => {
+    W = scene.clientWidth; H = scene.clientHeight; if (!W || !H) return;
+    cx = W / 2; cy = H / 2; R = Math.min(W * 0.4, H * 0.62);
+    scene.innerHTML = "";
+    svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+    back = el("g", {}); front = el("g", {});
+    const deg = tilt * 180 / Math.PI;
+    helpers.forEach(h => {
+      const rx = R * h.k, ry = rx * squash;
+      back.appendChild(el("ellipse", { cx, cy, rx, ry, transform: `rotate(${deg} ${cx} ${cy})`, class: "orb back" }));
+      front.appendChild(el("path", { d: `M${cx - rx} ${cy}A${rx} ${ry} 0 0 0 ${cx + rx} ${cy}`, transform: `rotate(${deg} ${cx} ${cy})`, class: "orb front" }));
+    });
+    const pw = R * 1.15, ph = pw * 292 / 478;
+    const img = el("image", { href: "assets/orbit-nw-planet.png", x: cx - pw / 2, y: cy - ph / 2, width: pw, height: ph });
+    svg.append(back, img, front);
+    nodes = helpers.map(h => {
+      const g = el("g", { class: "sat" + (h.spark ? " spark" : "") });
+      g.appendChild(el("circle", { r: 9, class: "halo" }));
+      g.appendChild(el("circle", { r: 4, class: "core" }));
+      const tx = el("text", { x: 14, y: 4 }); tx.textContent = h.label; g.appendChild(tx);
+      return g;
+    });
+    scene.appendChild(svg);
+    frame(performance.now());
+  };
+  let last = performance.now();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const frame = now => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    helpers.forEach((h, i) => {
+      if (!reduce) h.t += h.speed * dt;
+      const rx = R * h.k, ry = rx * squash, x0 = rx * Math.cos(h.t), y0 = ry * Math.sin(h.t);
+      const x = cx + x0 * cosT - y0 * sinT, y = cy + x0 * sinT + y0 * cosT;
+      const g = nodes[i], behind = Math.sin(h.t) < 0;
+      g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      g.classList.toggle("behind", behind);
+      const flip = x > W * 0.6, tx = g.lastChild;
+      if (g._flip !== flip) { g._flip = flip; tx.setAttribute("x", flip ? -14 : 14); tx.setAttribute("text-anchor", flip ? "end" : "start"); }
+      const parent = behind ? back : front;
+      if (g.parentNode !== parent) parent.appendChild(g);
+    });
+  };
+  const loop = now => { if (svg) frame(now); requestAnimationFrame(loop); };
+  const sceneRO = new ResizeObserver(build); sceneRO.observe(scene);
+  if (!reduce) requestAnimationFrame(loop);
 }
 </script>
 </body>
