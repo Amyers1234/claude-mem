@@ -88,8 +88,8 @@ window.lineChart = (el, s) => {
     const lx = x(n - 1), ly = y(pts[n - 1]);
     el.innerHTML = `<svg role="img" aria-label="${esc(s.label)}"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02C9B3" stop-opacity=".32"/><stop offset="1" stop-color="#02C9B3" stop-opacity="0"/></linearGradient></defs>${g}
       <path d="${d}L${lx} ${y(lo)}L${m.l} ${y(lo)}Z" fill="url(#lg)"/><path d="${d}" fill="none" stroke="var(--pine)" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="${lx}" cy="${ly}" r="6" fill="var(--pink)" stroke="#fff" stroke-width="3"/>
-      <text x="${lx - 12}" y="${ly - 14}" text-anchor="end" style="font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px">${fmt(pts[n - 1], s.unit)} this week</text></svg>`;
+      <circle cx="${lx}" cy="${ly}" r="6" fill="var(--pink)" stroke="var(--cream)" stroke-width="3"/>
+      <text x="${lx - 12}" y="${ly - 14}" text-anchor="end" style="font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--cream);stroke-width:4px">${fmt(pts[n - 1], s.unit)} this week</text></svg>`;
   };
   const ro = new ResizeObserver(draw); ro.observe(el);
 };
