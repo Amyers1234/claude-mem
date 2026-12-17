@@ -27,7 +27,7 @@
         <a class="text-link" href="automations.html">See what we set up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <div class="orbit-scene" id="scene" role="img" aria-label="The Orbit planet over the mountains, with four helpers travelling around its orbit: email replies, booking reminders, invoice nudges and a Monday report"></div>
+    <div class="orbit-scene" id="scene" role="img" aria-label="The Orbit planet over the mountains, with four helpers travelling around its ring: email replies, booking reminders, invoice nudges and a Monday report"></div>
   </div>
   <div class="horizon" aria-hidden="true"><div class="floor"></div></div>
 </header>
@@ -116,22 +116,23 @@
   document.querySelector(".hx-stars").innerHTML = Array.from({ length: 70 }, (_, i) =>
     `<i style="left:${(rnd() * 100).toFixed(2)}%;top:${(rnd() * 100).toFixed(2)}%;--s:${(1 + rnd() * 1.6).toFixed(1)}px;--d:${(rnd() * 6).toFixed(1)}s"${i % 4 ? "" : ' class="tw"'}></i>`).join("");
 
-  /* Orbit scene: the helpers ride the dashed orbit that's already in the logo.
-     In the artwork that orbit is a circle centred at 50.1% across and 54.7% down, with a radius of 42.7% of the image width.
-     Along the bottom it runs behind the mountains, so a helper there slips behind them and its name fades out. */
+  /* Orbit scene: the helpers ride the planet's own ring in the logo.
+     In the artwork the ring is an ellipse centred at 49.8% across and 53.5% down, 46.9% of the image width
+     across (half-width), 9% tall (half-height), tilted 20.7 degrees. On the back half a helper passes behind the
+     planet and its name fades; on the front half it crosses in front. */
   const scene = document.getElementById("scene");
   const NS = "http://www.w3.org/2000/svg";
   const helpers = ["Email replies", "Booking reminders", "Invoice nudges", "Monday report"];
-  const SPEED = 0.11, ORB = { x: 0.501, y: 0.5468, r: 0.4268 };
-  const BEHIND_FROM = 38 * Math.PI / 180, BEHIND_TO = 142 * Math.PI / 180; /* bottom arc hidden by the mountains */
-  let W = 0, H = 0, ox = 0, oy = 0, orr = 0, narrow = false, svg, back, front, nodes = [], phase = -Math.PI / 2;
+  const SPEED = 0.14, RING = { x: 0.4979, y: 0.5354, rx: 0.4694, ry: 0.09, tilt: -20.7 * Math.PI / 180 };
+  const cosT = Math.cos(RING.tilt), sinT = Math.sin(RING.tilt);
+  let W = 0, H = 0, ox = 0, oy = 0, rx = 0, ry = 0, narrow = false, svg, back, front, nodes = [], phase = 0.5;
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const build = () => {
     W = scene.clientWidth; H = scene.clientHeight; if (!W || !H) return;
     narrow = W < 520;
     const pw = Math.min(W * (narrow ? 0.78 : 0.8), H * 0.98 * 840 / 701), ph = pw * 701 / 840;
     const ix = (W - pw) / 2, iy = (H - ph) / 2;
-    ox = ix + pw * ORB.x; oy = iy + ph * ORB.y; orr = pw * ORB.r;
+    ox = ix + pw * RING.x; oy = iy + ph * RING.y; rx = pw * RING.rx; ry = pw * RING.ry;
     scene.innerHTML = "";
     svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
     back = el("g", {}); front = el("g", {});
@@ -153,17 +154,16 @@
     if (!reduce) phase += SPEED * dt;
     nodes.forEach((g, i) => {
       const a = phase + i * Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
-      const x = ox + orr * c, y = oy + orr * s;
-      const norm = ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-      const behind = norm > BEHIND_FROM && norm < BEHIND_TO;
+      const x0 = rx * c, y0 = ry * s, x = ox + x0 * cosT - y0 * sinT, y = oy + x0 * sinT + y0 * cosT;
+      const behind = s < 0; /* the upper (far) half of the ring runs behind the planet */
       g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
       g.classList.toggle("behind", behind);
       const parent = behind ? back : front;
       if (g.parentNode !== parent) parent.appendChild(g);
-      /* Names sit just outside the orbit: to the right on the right side, to the left on the left, above or below on a phone */
+      /* Names sit just below the ring as helpers pass in front, centred on a phone */
       const tx = g.lastChild;
-      if (narrow) { tx.setAttribute("x", 0); tx.setAttribute("y", s < 0 ? -16 : 24); tx.setAttribute("text-anchor", "middle"); }
-      else { tx.setAttribute("x", c >= 0 ? 16 : -16); tx.setAttribute("y", 5 + s * 10); tx.setAttribute("text-anchor", c >= 0 ? "start" : "end"); }
+      if (narrow) { tx.setAttribute("x", 0); tx.setAttribute("y", 26); tx.setAttribute("text-anchor", "middle"); }
+      else { tx.setAttribute("x", c >= 0 ? 14 : -14); tx.setAttribute("y", 24); tx.setAttribute("text-anchor", c >= 0 ? "start" : "end"); }
     });
   };
   const loop = now => { if (svg) frame(now); requestAnimationFrame(loop); };
