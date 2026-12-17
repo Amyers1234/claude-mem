@@ -148,17 +148,6 @@ document.querySelectorAll(".hero").forEach(h => {
 
 if (foot && foot.previousElementSibling && foot.previousElementSibling.matches(".plum")) foot.classList.add("after-plum");
 
-/* Warm washes of the logo's colors, laid down the length of the page behind the cream.
-   They cross section edges on purpose, so the page reads as one continuous place. */
-{
-  const aura = document.createElement("div"); aura.className = "aura"; aura.setAttribute("aria-hidden", "true");
-  const washes = [["gold", 8, 88], ["teal", 22, 6], ["slate", 38, 92], ["teal", 52, 10], ["gold", 66, 85], ["slate", 80, 20], ["teal", 92, 70]];
-  aura.innerHTML = washes.map(([c, t, l]) => `<i class="wash ${c}" style="top:${t}%;left:${l}%"></i>`).join("");
-  document.body.appendChild(aura);
-  const size = () => { aura.style.height = "0"; aura.style.height = document.documentElement.scrollHeight + "px"; };
-  new ResizeObserver(size).observe(document.body); size();
-}
-
 /* Small charts */
 const spark = (pts, min) => {
   const lo = min ?? Math.min(...pts), hi = Math.max(...pts), n = pts.length;

@@ -54,9 +54,9 @@ img{display:block;max-width:100%;height:auto}
 .btn.teal{background:var(--teal);color:var(--ink)}
 .btn.ghost{background:rgba(251,243,226,.1);color:var(--cream)}
 .btn.ghost:hover{background:rgba(251,243,226,.18)}
-.btn.soft{background:var(--ink);color:var(--cream)}
+.btn.soft{background:var(--plum);color:var(--cream)}
 .btn svg{width:18px;height:18px}
-.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--deep-pine)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--plum)}
 .link svg{width:18px;height:18px;transition:transform .2s}
 .link:hover svg{transform:translateX(3px)}
 
@@ -133,7 +133,7 @@ a.card:hover .link svg{transform:translateX(4px)}
 .icon.blush{background:var(--blush)}
 .icon.sherbet{background:var(--sherbet)}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--mist);color:var(--deep-pine);white-space:nowrap}
-.pill.on{background:var(--seafoam)}
+.pill.on{background:#FBB341;color:var(--ink)}
 .cream .pill:not(.on){background:var(--field)}
 .spark{height:96px;margin:4px 0 0}
 .spark svg{width:100%;height:100%;display:block}
@@ -145,7 +145,7 @@ a.card:hover .link svg{transform:translateX(4px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:8px 16px;border-radius:999px;border:0;background:var(--mist);color:var(--ink);font:500 15px var(--f-body);cursor:pointer;transition:background .2s}
 .chip:hover{background:var(--seafoam)}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+.chip[aria-pressed=true]{background:var(--plum);color:var(--cream)}
 
 /* Steps */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,48px)}
@@ -277,7 +277,7 @@ a.card:hover .shot img{transform:scale(1.02)}
 .orbit-scene svg{position:absolute;inset:0;overflow:visible}
 .sat .core{stroke:#FCF4E3;stroke-width:1.5px}
 .sat.teal .core{fill:#05C6AF}.sat.teal .halo{fill:rgba(5,198,175,.28)}
-.sat.pink .core{fill:#F90F8E}.sat.pink .halo{fill:rgba(249,15,142,.28)}
+.sat.pink .core{fill:#F90F8E;r:4px}.sat.pink .halo{fill:rgba(249,15,142,.22);r:8px}
 .sat.gold .core{fill:#FBB341}.sat.gold .halo{fill:rgba(251,179,65,.3)}
 .sat.plum .core{fill:#482C53}.sat.plum .halo{fill:rgba(181,140,201,.35)}
 .sat text{font-family:"Lora",Georgia,serif;font-weight:600;font-size:15px;fill:#FCF4E3;paint-order:stroke;stroke:#03201F;stroke-width:5px;stroke-linejoin:round}
@@ -361,14 +361,8 @@ a.card:hover .icon,.svc:hover .icon{background-image:url("data:image/svg+xml,%3C
 .icon::after{z-index:2}
 
 /* ---------- One page, not slides ----------
-   Night sky at the top, one long warm cream "day" through the middle, and the mountains at the bottom.
-   Soft washes of teal, slate, gold and a little plum drift down the cream, crossing from one section into the next so nothing reads as a separate slide. site.js places them. */
-.aura{position:absolute;left:0;top:0;width:100%;z-index:-1;overflow:hidden;pointer-events:none}
-.aura .wash{position:absolute;width:min(70vw,900px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);filter:blur(10px)}
-.aura .wash.gold{background:radial-gradient(closest-side,rgba(251,179,65,.18),rgba(251,179,65,0))}
-.aura .wash.slate{background:radial-gradient(closest-side,rgba(18,63,77,.10),rgba(18,63,77,0))}
-.aura .wash.plum{background:radial-gradient(closest-side,rgba(72,44,83,.12),rgba(72,44,83,0))}
-.aura .wash.teal{background:radial-gradient(closest-side,rgba(5,198,175,.14),rgba(5,198,175,0))}
+   Night sky at the top, one long cream "day" through the middle, and the night again in the footer.
+   The dark sections fade into the cream through long, eased masks (below), so nothing reads as a separate slide. */
 /* Headline accents in the logo's colors */
 h2 em{font-style:italic;font-weight:600;color:var(--plum)}
 h2 em.pink{color:#D9087C}
@@ -402,7 +396,7 @@ a.card:hover .icon::before,a.card:hover .icon::after,.svc:hover .icon::before,.s
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
 .steps li{position:relative;z-index:0}
 .steps .icon{margin:0 0 14px}
-.steps .n{display:block;font:600 13px var(--f-body);letter-spacing:.04em;color:var(--pine);margin-bottom:6px}
+.steps .n{display:block;font:600 13px var(--f-body);letter-spacing:.04em;color:var(--plum);margin-bottom:6px}
 .steps h3{font-size:20px;margin-bottom:8px}
 .steps p{color:var(--basalt);max-width:34ch}
 @media(max-width:760px){.steps{grid-template-columns:1fr}}
