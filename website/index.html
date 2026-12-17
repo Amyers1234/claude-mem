@@ -29,7 +29,7 @@
     </div>
     <div class="orbit-scene" id="scene" role="img" aria-label="The Orbit planet over the mountains, with four helpers travelling around its ring: email replies, booking reminders, invoice nudges and a Monday report"></div>
   </div>
-  <div class="horizon" aria-hidden="true"><div class="floor"></div></div>
+  <div class="horizon" aria-hidden="true"></div>
 </header>
 
 <section class="tools">
@@ -111,10 +111,11 @@
   document.getElementById("show-list").innerHTML = DASHBOARDS.filter(d => !d.live).slice(0, 4)
     .map(d => `<li><a href="dashboard.html#${d.id}">${esc(d.name)}${ic("arrow")}</a></li>`).join("");
 
-  /* Starfield: a few fixed points, some of which twinkle */
+  /* Starfield: uneven ink flecks, some of which twinkle */
   let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  document.querySelector(".hx-stars").innerHTML = Array.from({ length: 70 }, (_, i) =>
-    `<i style="left:${(rnd() * 100).toFixed(2)}%;top:${(rnd() * 100).toFixed(2)}%;--s:${(1 + rnd() * 1.6).toFixed(1)}px;--d:${(rnd() * 6).toFixed(1)}s"${i % 4 ? "" : ' class="tw"'}></i>`).join("");
+  document.querySelector(".hx-stars").innerHTML = window.inkStars(70, rnd);
+  /* The grid floor under the planet, drawn by hand to match the logo */
+  window.drawFloor(document.querySelector(".hx .horizon"));
 
   /* Orbit scene: four helpers riding the planet's own painted ring.
      The ring is an ellipse centred at 49.8% across and 53.5% down the artwork, tilted about 20.7 degrees. Each helper

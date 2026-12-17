@@ -60,13 +60,78 @@ if (nav) {
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 }
 
+/* Hand-drawn night: the logo is inked by hand, so the sky and the grid floor are too.
+   inkStars: little uneven ink flecks instead of perfect dots.
+   drawFloor: a perspective grid whose lines are drawn as slightly wobbly strokes of varying weight, roughened
+   by an SVG filter so the edges look inked, with a hand-drawn horizon line. The cross lines drift slowly toward
+   you. Used under the planet on the home page and along the bottom of every inner-page header. */
+window.inkStars = (n, rnd) => Array.from({ length: n }, (_, i) => {
+  const s = 1.2 + rnd() * 1.8, r = () => (35 + rnd() * 30).toFixed(0);
+  return `<i style="left:${(rnd() * 100).toFixed(2)}%;top:${(rnd() * 100).toFixed(2)}%;--s:${s.toFixed(1)}px;--d:${(rnd() * 6).toFixed(1)}s;` +
+    `border-radius:${r()}% ${r()}% ${r()}% ${r()}%;transform:rotate(${(rnd() * 90).toFixed(0)}deg) scaleX(${(0.75 + rnd() * 0.5).toFixed(2)})"${i % 4 ? "" : ' class="tw"'}></i>`;
+}).join("");
+window.drawFloor = (host, { line = true, vanish = 1.25, rows = 10, gapX = 96, opacity = 0.36 } = {}) => {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "ink-floor"); svg.setAttribute("aria-hidden", "true");
+  host.appendChild(svg);
+  const id = "rough" + Math.random().toString(36).slice(2, 7);
+  const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, cross, t0 = performance.now(), raf;
+  /* a wobbly stroke from (x1,y1) to (x2,y2); the wobble is fixed per line so it doesn't shimmer */
+  const wob = (x1, y1, x2, y2, seed, amp) => {
+    const n = 7, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+    let d = `M${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    for (let k = 1; k <= n; k++) {
+      const t = k / n, j = k < n ? (hash(seed, k) - 0.5) * 2 * amp : 0;
+      const px = x1 + dx * t + nx * j, py = y1 + dy * t + ny * j;
+      const ct = (k - 0.5) / n, cj = (hash(seed, k + 40) - 0.5) * 2 * amp;
+      d += ` Q${(x1 + dx * ct + nx * cj).toFixed(1)} ${(y1 + dy * ct + ny * cj).toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}`;
+    }
+    return d;
+  };
+  const build = () => {
+    W = host.clientWidth; H = host.clientHeight; if (!W || !H) return;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
+    const V = H * vanish, cx = W / 2;
+    let rails = "";
+    const N = Math.ceil(W / gapX) + 2;
+    for (let j = -N; j <= N; j++) {
+      const xb = cx + j * gapX * 1.6, xt = cx + (xb - cx) * V / (H + V);
+      rails += `<path d="${wob(xt, 0, xb, H, j + 100, 2.6)}" stroke-width="${(0.9 + hash(j, 7) * 1.4).toFixed(2)}"/>`;
+    }
+    svg.innerHTML = `<defs><filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+      <linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".35" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+      <mask id="${id}m"><rect width="${W}" height="${H}" fill="url(#${id}f)"/></mask></defs>
+      <g filter="url(#${id})" mask="url(#${id}m)" fill="none" stroke="#05C6AF" stroke-linecap="round" opacity="${opacity}"><g>${rails}</g><g class="cross"></g></g>` +
+      (line ? `<g filter="url(#${id})" fill="none" stroke-linecap="round"><path d="${wob(-10, 1.5, W + 10, 1.5, 999, 1.2)}" stroke="#05C6AF" stroke-width="7" opacity=".18"/><path d="${wob(-10, 1.5, W + 10, 1.5, 999, 1.2)}" stroke="#2FE0C9" stroke-width="1.8" opacity=".85"/></g>` : "");
+    cross = svg.querySelector(".cross");
+    frame(performance.now());
+  };
+  const frame = now => {
+    if (!cross) return;
+    const ph = reduce ? 0.35 : ((now - t0) / 1000 * 0.12) % 1, V = H * vanish, cx = W / 2;
+    let d = "";
+    for (let n = 0; n < rows; n++) {
+      const z = n + 1 - ph; if (z <= 0.15) continue;
+      const y = H * (1.15 / (z * 0.55 + 0.6)) - H * 0.16; if (y < 2 || y > H) continue;
+      const half = (W * 0.5 + 2 * gapX) * (y + V) / (H + V) * 1.6;
+      const lineId = Math.floor((now - t0) / 1000 * 0.12 + 1e-6) * 1 + n; /* identity moves with the line */
+      d += `<path d="${wob(cx - half, y, cx + half, y, reduce ? n : lineId, 1 + 2.2 * y / H)}" stroke-width="${(0.7 + (0.9 + hash(lineId, 3) * 0.8) * y / H).toFixed(2)}"/>`;
+    }
+    cross.innerHTML = d;
+  };
+  new ResizeObserver(build).observe(host);
+  if (!reduce) { const loop = now => { frame(now); raf = requestAnimationFrame(loop); }; raf = requestAnimationFrame(loop); }
+};
+document.querySelectorAll(".hero .grid-bg").forEach(g => window.drawFloor(g, { line: false, vanish: 1.6, rows: 8, gapX: 80, opacity: 0.16 }));
+
 /* Stars behind every inner-page hero, so the night sky runs all the way up behind the header */
 document.querySelectorAll(".hero").forEach(h => {
   if (h.querySelector(".hx-stars")) return;
   let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const st = document.createElement("div"); st.className = "hx-stars"; st.setAttribute("aria-hidden", "true");
-  st.innerHTML = Array.from({ length: 46 }, (_, i) =>
-    `<i style="left:${(rnd() * 100).toFixed(2)}%;top:${(rnd() * 100).toFixed(2)}%;--s:${(1 + rnd() * 1.5).toFixed(1)}px;--d:${(rnd() * 6).toFixed(1)}s"${i % 4 ? "" : ' class="tw"'}></i>`).join("");
+  st.innerHTML = window.inkStars(46, rnd);
   h.prepend(st);
 });
 
@@ -85,19 +150,12 @@ document.querySelectorAll(".hero").forEach(h => {
 
 if (foot && foot.previousElementSibling && foot.previousElementSibling.matches(".plum")) foot.classList.add("after-plum");
 
-/* Warm washes of the logo's colors and a few of its sparkles, laid down the length of the page behind the cream.
+/* Warm washes of the logo's colors, laid down the length of the page behind the cream.
    They cross section edges on purpose, so the page reads as one continuous place. */
 {
   const aura = document.createElement("div"); aura.className = "aura"; aura.setAttribute("aria-hidden", "true");
   const washes = [["gold", 8, 88], ["pink", 22, 6], ["teal", 38, 92], ["plum", 52, 10], ["gold", 66, 85], ["pink", 80, 20], ["teal", 92, 70]];
-  const star = c => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1.5C13 8 16 11 22.5 12 16 13 13 16 12 22.5 11 16 8 13 1.5 12 8 11 11 8 12 1.5Z' fill='${c}' stroke='#022121' stroke-width='1.4' stroke-linejoin='round'/></svg>`)}")`;
-  const sparks = [[14, 4, "#FBB341", 18], [27, 96.5, "#F90F8E", 14], [41, 3, "#F90F8E", 12], [49, 97, "#FBB341", 20], [63, 4.5, "#FBB341", 15], [74, 96, "#F90F8E", 13], [86, 3.5, "#05C6AF", 14]];
   aura.innerHTML = washes.map(([c, t, l]) => `<i class="wash ${c}" style="top:${t}%;left:${l}%"></i>`).join("");
-  sparks.forEach(([t, l, c, sz], i) => {
-    const k = document.createElement("i"); k.className = "spark";
-    k.style.cssText = `top:${t}%;left:${l}%;--s:${sz}px;--d:${i * -0.9}s`; k.style.setProperty("--img", star(c));
-    aura.appendChild(k);
-  });
   document.body.appendChild(aura);
   const size = () => { aura.style.height = "0"; aura.style.height = document.documentElement.scrollHeight + "px"; };
   new ResizeObserver(size).observe(document.body); size();
