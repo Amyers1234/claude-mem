@@ -272,7 +272,7 @@ a.card:hover .shot img{transform:scale(1.02)}
 .text-link{display:inline-flex;align-items:center;gap:8px;font-weight:500;color:inherit;opacity:.85;transition:opacity .2s,gap .2s}
 .text-link:hover{opacity:1;gap:12px}
 .text-link svg{width:18px;height:18px}
-.orbit-scene{position:relative;height:clamp(320px,34vw,500px);animation:fadein 1.4s .2s both}
+.orbit-scene{position:relative;height:clamp(340px,38vw,540px);animation:fadein 1.4s .2s both}
 @keyframes fadein{from{opacity:0}}
 .orbit-scene svg{position:absolute;inset:0;overflow:visible}
 .orb{fill:none;stroke:#FCF4E3;stroke-width:1}

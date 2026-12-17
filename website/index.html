@@ -27,7 +27,7 @@
         <a class="text-link" href="automations.html">See what we set up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
-    <div class="orbit-scene" id="scene" role="img" aria-label="The Orbit planet with four helpers circling it: email replies, booking reminders, invoice nudges and a Monday report"></div>
+    <div class="orbit-scene" id="scene" role="img" aria-label="The Orbit planet over the mountains, with four helpers circling it: email replies, booking reminders, invoice nudges and a Monday report"></div>
   </div>
   <div class="horizon" aria-hidden="true"><div class="floor"></div></div>
 </header>
@@ -120,17 +120,17 @@
   const scene = document.getElementById("scene");
   const NS = "http://www.w3.org/2000/svg";
   const helpers = [
-    { label: "Email replies", k: 0.74, speed: 0.15, t: 1.0 },
-    { label: "Booking reminders", k: 0.9, speed: 0.11, t: 2.3, spark: true },
-    { label: "Invoice nudges", k: 1.06, speed: 0.085, t: 0.2 },
-    { label: "Monday report", k: 1.22, speed: 0.065, t: 3.9 }
+    { label: "Email replies", k: 0.86, speed: 0.15, t: 1.0 },
+    { label: "Booking reminders", k: 1.0, speed: 0.11, t: 2.3, spark: true },
+    { label: "Invoice nudges", k: 1.14, speed: 0.085, t: 0.2 },
+    { label: "Monday report", k: 1.28, speed: 0.065, t: 3.9 }
   ];
   const tilt = -14 * Math.PI / 180, cosT = Math.cos(tilt), sinT = Math.sin(tilt), squash = 0.36;
   let W = 0, H = 0, cx = 0, cy = 0, R = 0, svg, back, front, nodes = [];
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const build = () => {
     W = scene.clientWidth; H = scene.clientHeight; if (!W || !H) return;
-    cx = W / 2; cy = H / 2; R = Math.min(W * 0.4, H * 0.62);
+    cx = W / 2; cy = H * 0.52; R = Math.min(W * 0.37, H * 0.6);
     scene.innerHTML = "";
     svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
     back = el("g", {}); front = el("g", {});
@@ -140,8 +140,9 @@
       back.appendChild(el("ellipse", { cx, cy, rx, ry, transform: `rotate(${deg} ${cx} ${cy})`, class: "orb back" }));
       front.appendChild(el("path", { d: `M${cx - rx} ${cy}A${rx} ${ry} 0 0 0 ${cx + rx} ${cy}`, transform: `rotate(${deg} ${cx} ${cy})`, class: "orb front" }));
     });
-    const pw = R * 1.15, ph = pw * 292 / 478;
-    const img = el("image", { href: "assets/orbit-nw-planet.png", x: cx - pw / 2, y: cy - ph / 2, width: pw, height: ph });
+    /* The logo icon: planet over the mountains. Its planet centre sits at 50.5% across, 54.2% down. */
+    const pw = R * 1.6, ph = pw * 701 / 840;
+    const img = el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: cx - pw * 0.505, y: cy - ph * 0.542, width: pw, height: ph });
     svg.append(back, img, front);
     nodes = helpers.map(h => {
       const g = el("g", { class: "sat" + (h.spark ? " spark" : "") });
