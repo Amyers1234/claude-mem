@@ -116,20 +116,21 @@
   document.querySelector(".hx-stars").innerHTML = Array.from({ length: 70 }, (_, i) =>
     `<i style="left:${(rnd() * 100).toFixed(2)}%;top:${(rnd() * 100).toFixed(2)}%;--s:${(1 + rnd() * 1.6).toFixed(1)}px;--d:${(rnd() * 6).toFixed(1)}s"${i % 4 ? "" : ' class="tw"'}></i>`).join("");
 
-  /* Orbit scene: four helpers, each on its own orbit around the logo planet.
-     The planet in the artwork is a disc centred at 49.8% across and 54.6% down, radius 30.1% of the image width.
-     Each orbit is an ellipse around that centre with its own size, tilt and speed (sizes are fractions of the
-     image width). The first one is the planet's painted ring itself. A faint line traces every orbit. On the far
-     half of an orbit the helper and its line are masked by the planet disc, so the helper slides behind the
-     planet and comes back out the other side; on the near half it crosses in front. */
+  /* Orbit scene: four helpers riding the planet's own painted ring.
+     The ring is an ellipse centred at 49.8% across and 53.5% down the artwork, tilted about 20.7 degrees. Each helper
+     follows a slightly different version of it (a touch wider or narrower, flatter or rounder, tilted a degree or two
+     either way, at its own speed), so they all stay in the ring without sharing one track. Sizes are fractions of
+     the image width. The planet itself is a disc centred at 49.8% across, 54.6% down, radius 30.1% of the width:
+     on the far half of the ring a helper is masked by that disc, so it slides behind the planet and comes back out
+     the other side; on the near half it crosses in front. */
   const scene = document.getElementById("scene");
   const NS = "http://www.w3.org/2000/svg";
-  const PLANET = { x: 0.4976, y: 0.5464, r: 0.301 };
+  const PLANET = { x: 0.4976, y: 0.5464, r: 0.301 }, RING_C = { x: 0.4979, y: 0.5354 };
   const ORBITS = [
-    { label: "Email replies",     color: "teal", hex: "#05C6AF", rx: 0.4694, ry: 0.090, tilt: -20.7, speed: 0.13, start: 0.4, cy: 0.5354 },
-    { label: "Booking reminders", color: "pink", hex: "#F90F8E", rx: 0.385,  ry: 0.150, tilt: -6,    speed: 0.19, start: 2.2 },
-    { label: "Invoice nudges",    color: "gold", hex: "#FBB341", rx: 0.505,  ry: 0.200, tilt: -34,   speed: 0.10, start: 3.9 },
-    { label: "Monday report",     color: "plum", hex: "#B58CC9", rx: 0.430,  ry: 0.255, tilt: 14,    speed: 0.15, start: 5.4 }
+    { label: "Email replies",     color: "teal", rx: 0.470, ry: 0.090, tilt: -20.7, speed: 0.13,  start: 0.4 },
+    { label: "Booking reminders", color: "pink", rx: 0.438, ry: 0.076, tilt: -19.2, speed: 0.165, start: 2.1 },
+    { label: "Invoice nudges",    color: "gold", rx: 0.494, ry: 0.102, tilt: -22.0, speed: 0.11,  start: 3.8 },
+    { label: "Monday report",     color: "plum", rx: 0.454, ry: 0.070, tilt: -23.0, speed: 0.145, start: 5.3 }
   ];
   let W = 0, H = 0, narrow = false, svg, layer, nodes = [], t0 = performance.now();
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
@@ -137,7 +138,6 @@
     const x0 = o.rx * Math.cos(a), y0 = o.ry * Math.sin(a), c = Math.cos(o.th), s = Math.sin(o.th);
     return [o.cx + x0 * c - y0 * s, o.cy + x0 * s + y0 * c];
   };
-  const arc = (o, from, to) => { let d = ""; for (let k = 0; k <= 48; k++) { const [x, y] = pt(o, from + (to - from) * k / 48); d += (k ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); } return d; };
   const build = () => {
     W = scene.clientWidth; H = scene.clientHeight; if (!W || !H) return;
     narrow = W < 520;
@@ -149,18 +149,11 @@
     mask.append(el("rect", { x: -W, y: -H, width: 3 * W, height: 3 * H, fill: "#fff" }),
       el("circle", { cx: ix + pw * PLANET.x, cy: iy + ph * PLANET.y, r: pw * PLANET.r, fill: "#000" }));
     const defs = el("defs", {}); defs.appendChild(mask);
-    const backLines = el("g", { mask: "url(#behind-planet)", class: "orbit-lines" });
-    const frontLines = el("g", { class: "orbit-lines" });
     layer = el("g", {});
-    svg.append(defs, backLines, el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: ix, y: iy, width: pw, height: ph }), frontLines, layer);
+    svg.append(defs, el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: ix, y: iy, width: pw, height: ph }), layer);
     nodes = ORBITS.map((o, i) => {
-      o.cx = ix + pw * PLANET.x; o.cy = iy + ph * (o.cy0 ?? (o.cy0 = o.cy ?? PLANET.y));
+      o.cx = ix + pw * RING_C.x; o.cy = iy + ph * RING_C.y;
       o.rx = (o.rx0 ?? (o.rx0 = o.rx)) * pw; o.ry = (o.ry0 ?? (o.ry0 = o.ry)) * pw; o.th = o.tilt * Math.PI / 180;
-      /* The painted ring already shows the first orbit, so it gets no extra line */
-      if (i) {
-        backLines.appendChild(el("path", { d: arc(o, Math.PI, 2 * Math.PI), stroke: o.hex }));
-        frontLines.appendChild(el("path", { d: arc(o, 0, Math.PI), stroke: o.hex }));
-      }
       const g = el("g", { class: "sat " + o.color });
       g.appendChild(el("circle", { r: 11, class: "halo" }));
       g.appendChild(el("circle", { r: 5.5, class: "core" }));
