@@ -119,19 +119,22 @@
   /* Orbit scene: four helpers riding the planet's own painted ring.
      The ring is an ellipse centred at 49.8% across and 53.5% down the artwork, tilted about 20.7 degrees. Each helper
      follows a slightly different version of it (a touch wider or narrower, flatter or rounder, tilted a degree or two
-     either way, at its own speed), so they all stay in the ring without sharing one track. Sizes are fractions of
+     either way), so they all stay in the ring without sharing one track. Sizes are fractions of
      the image width. The planet itself is a disc centred at 49.8% across, 54.6% down, radius 30.1% of the width:
      on the far half of the ring a helper is masked by that disc, so it slides behind the planet and comes back out
      the other side; on the near half it crosses in front. */
   const scene = document.getElementById("scene");
   const NS = "http://www.w3.org/2000/svg";
   const PLANET = { x: 0.4976, y: 0.5464, r: 0.301 }, RING_C = { x: 0.4979, y: 0.5354 };
+  /* All four move at the same pace, a quarter turn apart, so they stay evenly spread and their names never
+     pile up on each other. Each still rides its own slightly different track within the ring. */
+  const SPEED = 0.13;
   const ORBITS = [
-    { label: "Email replies",     color: "teal", rx: 0.470, ry: 0.090, tilt: -20.7, speed: 0.13,  start: 0.4 },
-    { label: "Booking reminders", color: "pink", rx: 0.438, ry: 0.076, tilt: -19.2, speed: 0.165, start: 2.1 },
-    { label: "Invoice nudges",    color: "gold", rx: 0.494, ry: 0.102, tilt: -22.0, speed: 0.11,  start: 3.8 },
-    { label: "Monday report",     color: "plum", rx: 0.454, ry: 0.070, tilt: -23.0, speed: 0.145, start: 5.3 }
-  ];
+    { label: "Email replies",     color: "teal", rx: 0.470, ry: 0.090, tilt: -20.7 },
+    { label: "Booking reminders", color: "pink", rx: 0.448, ry: 0.080, tilt: -19.6 },
+    { label: "Invoice nudges",    color: "gold", rx: 0.486, ry: 0.098, tilt: -21.6 },
+    { label: "Monday report",     color: "plum", rx: 0.458, ry: 0.074, tilt: -22.2 }
+  ].map((o, i) => ({ ...o, speed: SPEED, start: 0.6 + i * Math.PI / 2 }));
   let W = 0, H = 0, narrow = false, svg, layer, nodes = [], t0 = performance.now();
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const pt = (o, a) => { /* point on orbit o at angle a, plus its depth term sin(a) */
@@ -141,9 +144,11 @@
   const build = () => {
     W = scene.clientWidth; H = scene.clientHeight; if (!W || !H) return;
     narrow = W < 520;
-    const pw = Math.min(W * (narrow ? 0.72 : 0.76), H * 0.95 * 840 / 701), ph = pw * 701 / 840;
-    /* The artwork stands on the bottom edge of the scene, which sits right on the glowing horizon line */
-    const ix = (W - pw) / 2, iy = H - ph;
+    /* The planet floats a little above the glowing horizon line (the scene's bottom edge), and its mirror image
+       hangs the same distance below the line on the grid floor, like a reflection on still water */
+    const LIFT = 0.14;
+    const pw = Math.min(W * (narrow ? 0.72 : 0.76), H / (1 + LIFT) * 0.97 * 840 / 701), ph = pw * 701 / 840;
+    const gap = ph * LIFT, ix = (W - pw) / 2, iy = H - ph - gap;
     scene.innerHTML = "";
     svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
     const mask = el("mask", { id: "behind-planet", maskUnits: "userSpaceOnUse", x: -W, y: -H, width: 3 * W, height: 3 * H });
@@ -155,15 +160,15 @@
        grid floor that fades out a short way below the line */
     const glow = el("radialGradient", { id: "base-glow" });
     glow.append(el("stop", { offset: 0, "stop-color": "#05C6AF", "stop-opacity": 0.45 }), el("stop", { offset: 1, "stop-color": "#05C6AF", "stop-opacity": 0 }));
-    const fade = el("linearGradient", { id: "reflect-fade", gradientUnits: "userSpaceOnUse", x1: 0, y1: H, x2: 0, y2: H + ph * 0.32 });
-    fade.append(el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": 0.3 }), el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }));
-    const rmask = el("mask", { id: "reflect-mask", maskUnits: "userSpaceOnUse", x: 0, y: H, width: W, height: ph });
-    rmask.appendChild(el("rect", { x: 0, y: H, width: W, height: ph, fill: "url(#reflect-fade)" }));
+    const fade = el("linearGradient", { id: "reflect-fade", gradientUnits: "userSpaceOnUse", x1: 0, y1: H, x2: 0, y2: H + gap + ph * 0.5 });
+    fade.append(el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": 0.42 }), el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }));
+    const rmask = el("mask", { id: "reflect-mask", maskUnits: "userSpaceOnUse", x: -W, y: H, width: 3 * W, height: 2 * ph });
+    rmask.appendChild(el("rect", { x: -W, y: H, width: 3 * W, height: 2 * ph, fill: "url(#reflect-fade)" }));
     defs.append(glow, fade, rmask);
     const reflection = el("g", { mask: "url(#reflect-mask)" });
     const mirrored = el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: ix, y: iy, width: pw, height: ph, transform: `translate(0 ${2 * H}) scale(1 -1)` });
     reflection.appendChild(mirrored);
-    const baseGlow = el("ellipse", { cx: ix + pw * 0.5, cy: H - 2, rx: pw * 0.52, ry: pw * 0.07, fill: "url(#base-glow)" });
+    const baseGlow = el("ellipse", { cx: ix + pw * 0.5, cy: H, rx: pw * 0.6, ry: pw * 0.06, fill: "url(#base-glow)" });
     svg.append(defs, baseGlow, reflection, el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: ix, y: iy, width: pw, height: ph }), layer);
     nodes = ORBITS.map((o, i) => {
       o.cx = ix + pw * RING_C.x; o.cy = iy + ph * RING_C.y;
@@ -190,6 +195,10 @@
       const depth = (s + 1) / 2, k = 0.76 + 0.24 * depth;
       g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`);
       g.style.opacity = (0.65 + 0.35 * depth).toFixed(3);
+      /* Names sit below a helper on the near side of the ring and above it on the far side, gliding between the
+         two around the ends, so a name at the back never lands on a name at the front */
+      const e = Math.max(0, Math.min(1, (s + 0.45) / 0.9)), sm = e * e * (3 - 2 * e);
+      g.lastChild.setAttribute("y", (-17 + 45 * sm).toFixed(1));
       if (s < 0) g.parentNode.setAttribute("mask", "url(#behind-planet)"); else g.parentNode.removeAttribute("mask");
       zs.push([s, g.parentNode]);
     });
