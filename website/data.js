@@ -117,7 +117,7 @@ window.AUTOMATIONS = [
     get: ["A thank-you note in your voice", "One link to your review page", "Alerts for any review under 4 stars"]
   },
   {
-    id: "invoice-nudges", name: "Invoice nudges", cat: "Money", icon: "dollar", tint: "sherbet",
+    id: "invoice-nudges", name: "Invoice nudges", cat: "Money", icon: "dollar", tint: "blush",
     summary: "Polite follow-ups on unpaid invoices so you never have to send the awkward email.",
     saves: "1 to 3 hrs", setup: "3 days", apps: ["QuickBooks", "Xero", "Email"],
     steps: [["dollar", "An invoice goes out", "Same day the job is finished."], ["clock", "It goes unpaid", "After 7 days, a kind reminder is sent."], ["check", "You get paid", "It stops as soon as the invoice is paid."]],
@@ -131,7 +131,7 @@ window.AUTOMATIONS = [
     get: ["One email, not five logins", "Last week compared with the week before", "A heads-up on anything unusual"]
   },
   {
-    id: "lead-intake", name: "New inquiry sorting", cat: "Customers", icon: "inbox", tint: "blush",
+    id: "lead-intake", name: "New inquiry sorting", cat: "Customers", icon: "inbox", tint: "gold",
     summary: "Website and phone inquiries land in one list, sorted, with a quick hello sent back.",
     saves: "2 hrs", setup: "1 week", apps: ["Website form", "Google Sheets", "Gmail"],
     steps: [["inbox", "Someone reaches out", "From your website, email or voicemail."], ["layers", "It's sorted", "Job type, timing and contact details pulled out."], ["phone", "You call them back", "With everything you need on one screen."]],

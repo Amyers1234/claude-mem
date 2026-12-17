@@ -27,6 +27,7 @@ const PATHS = {
   pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   wrench: '<path d="M14.5 5.5a4 4 0 0 0 4.8 5.2l-8.6 8.6a2 2 0 0 1-2.9-2.9l8.6-8.6"/>'
 };
+PATHS.laptop = '<rect x="5" y="5" width="14" height="10" rx="1.6"/><path d="M2.5 18.5h19l-1.3-2.5H3.8z"/>';
 PATHS.coffee = '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3.5c-.6.9.6 1.6 0 2.5M12 3.5c-.6.9.6 1.6 0 2.5"/>';
 PATHS.home = '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>';
 const ic = n => `<svg viewBox="0 0 24 24" ${P} aria-hidden="true">${PATHS[n] || PATHS.spark}</svg>`;
