@@ -77,23 +77,12 @@ document.querySelectorAll(".hero").forEach(h => {
   parts.forEach((e, i) => {
     if (!dark(e)) return;
     const add = side => { const f = document.createElement("div"); f.className = "feather " + side; f.setAttribute("aria-hidden", "true"); e.appendChild(f); e.classList.add("has-f" + side); };
-    if (parts[i - 1] && !dark(parts[i - 1]) && !e.matches(".footer")) add("t");
+    if (parts[i - 1] && !dark(parts[i - 1])) add("t");
     if (parts[i + 1] && !dark(parts[i + 1])) add("b");
   });
 }
 
-/* The footer rises out of the cream as a mountain range: a plum back ridge and a front ridge in
-   the footer's own color */
-if (foot) {
-  const NS = "http://www.w3.org/2000/svg", r = document.createElementNS(NS, "svg");
-  r.setAttribute("class", "ridge"); r.setAttribute("viewBox", "0 0 1440 150"); r.setAttribute("preserveAspectRatio", "none"); r.setAttribute("aria-hidden", "true");
-  r.innerHTML = `<path fill="#4A2F57" d="M0 150V96L90 70l70 22 120-58 60 30 46-16 104 52 80-36 66 18 118-74 62 36 44-14 112 62 78-30 70 20 112-58 76 40 58-18 74 34v96z"/>
-    <path fill="#022121" d="M0 150v-30l110-26 90 24 140-44 110 40 120-30 100 26 150-48 110 38 120-24 100 30 140-42 150 46v40z"/>`;
-  foot.prepend(r);
-  /* After a cream section the ridge gets its own room; after a dark one it rises straight out of it */
-  const prev = foot.previousElementSibling;
-  if (prev && !prev.matches(".hx,.hero,.night,.plum")) foot.classList.add("after-light");
-}
+if (foot && foot.previousElementSibling && foot.previousElementSibling.matches(".plum")) foot.classList.add("after-plum");
 
 /* Warm washes of the logo's colors and a few of its sparkles, laid down the length of the page behind the cream.
    They cross section edges on purpose, so the page reads as one continuous place. */
