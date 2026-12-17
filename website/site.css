@@ -29,7 +29,7 @@ h1,h2,h3,h4{font-family:var(--f-display);font-weight:600;line-height:1.15;letter
 p{margin:0}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
-:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:2px solid var(--pine);outline-offset:3px;border-radius:8px}
 .wrap{max-width:var(--max);margin:0 auto}
 .band{padding-block:clamp(56px,8vw,104px);padding-left:var(--gut-l);padding-right:var(--gut-r)}
 .band.night{background:var(--ink);color:var(--cream)}
@@ -347,7 +347,7 @@ a.card:hover .shot img{transform:scale(1.02)}
 
 /* Icons: just the symbol in fine ink line, inside a teal orbit with a little star riding on it (the four-point star
    from the logo). The orbit is drawn like the logo's ring in perspective: thick at the two ends, thin across the
-   middle. On hover the orbit turns pink and the star sets off around it; it pauses wherever it is when you leave. */
+   middle. On hover the orbit lights up teal and the star sets off around it; it pauses wherever it is when you leave. */
 .icon,.icon.plum,.icon.gold,.icon.blush,.icon.sherbet{width:84px;height:56px;margin:8px 0 6px;box-shadow:none;border-radius:0;color:var(--ink);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C13 8 16 11 22.5 12 16 13 13 16 12 22.5 11 16 8 13 1.5 12 8 11 11 8 12 1.5Z' fill='%2305C6AF' stroke='%23022121' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 50.5px 5.3px/13px 13px no-repeat;
   animation:star-orbit 7s linear infinite paused}
@@ -362,11 +362,11 @@ a.card:hover .icon,.svc:hover .icon{background-image:url("data:image/svg+xml,%3C
 
 /* ---------- One page, not slides ----------
    Night sky at the top, one long warm cream "day" through the middle, and the mountains at the bottom.
-   Soft washes of the logo's colors (gold, pink, plum, teal) drift down the cream, crossing from one section into the next so nothing reads as a separate slide. site.js places them. */
+   Soft washes of teal, slate, gold and a little plum drift down the cream, crossing from one section into the next so nothing reads as a separate slide. site.js places them. */
 .aura{position:absolute;left:0;top:0;width:100%;z-index:-1;overflow:hidden;pointer-events:none}
 .aura .wash{position:absolute;width:min(70vw,900px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);filter:blur(10px)}
 .aura .wash.gold{background:radial-gradient(closest-side,rgba(251,179,65,.18),rgba(251,179,65,0))}
-.aura .wash.pink{background:radial-gradient(closest-side,rgba(249,15,142,.07),rgba(249,15,142,0))}
+.aura .wash.slate{background:radial-gradient(closest-side,rgba(18,63,77,.10),rgba(18,63,77,0))}
 .aura .wash.plum{background:radial-gradient(closest-side,rgba(72,44,83,.12),rgba(72,44,83,0))}
 .aura .wash.teal{background:radial-gradient(closest-side,rgba(5,198,175,.14),rgba(5,198,175,0))}
 /* Headline accents in the logo's colors */
@@ -377,13 +377,13 @@ h2 em.pink{color:#D9087C}
 /* The showcase now sits on cream: the dashboard floats in a dark window with a warm glow */
 .device{box-shadow:0 0 0 1px rgba(2,33,33,.12),0 30px 60px -20px rgba(72,44,83,.35),0 0 80px rgba(251,179,65,.25)}
 
-/* The "how it works" line is drawn like the logo's ring: a pink and a gold stripe */
-.flow::before{background:linear-gradient(#F90F8E,#F90F8E) top/100% 2.5px no-repeat,linear-gradient(#FBB341,#FBB341) bottom/100% 2.5px no-repeat;height:8px;top:28px;box-shadow:none}
-@media(max-width:720px){.flow::before{background:linear-gradient(#F90F8E,#F90F8E) left/2.5px 100% no-repeat,linear-gradient(#FBB341,#FBB341) right/2.5px 100% no-repeat;width:8px;left:28px;height:auto}}
-.flow .stop:nth-child(3n+2) .dot{color:#F90F8E}
+/* The step line on helper pages is drawn like the logo's ring: a teal and a gold stripe */
+.flow::before{background:linear-gradient(#05C6AF,#05C6AF) top/100% 2.5px no-repeat,linear-gradient(#FBB341,#FBB341) bottom/100% 2.5px no-repeat;height:8px;top:28px;box-shadow:none}
+@media(max-width:720px){.flow::before{background:linear-gradient(#05C6AF,#05C6AF) left/2.5px 100% no-repeat,linear-gradient(#FBB341,#FBB341) right/2.5px 100% no-repeat;width:8px;left:28px;height:auto}}
+.flow .stop:nth-child(3n+2) .dot{color:#2FE0C9}
 .flow .stop:nth-child(3n+3) .dot{color:#FBB341}
 
-/* Icons take turns in the logo's colors: teal, plum, gold and pink rings, each with a matching star */
+/* Icons take turns in the logo's colors: teal, plum and gold rings, each with a matching star */
 .icon.plum,.icon.blush{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C13 8 16 11 22.5 12 16 13 13 16 12 22.5 11 16 8 13 1.5 12 8 11 11 8 12 1.5Z' fill='%236B4A7A' stroke='%23022121' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .icon.plum::before,.icon.plum::after,.icon.blush::before,.icon.blush::after{border-color:#6B4A7A}
 .icon.gold,.icon.sherbet{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C13 8 16 11 22.5 12 16 13 13 16 12 22.5 11 16 8 13 1.5 12 8 11 11 8 12 1.5Z' fill='%23FBB341' stroke='%23022121' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
@@ -410,3 +410,6 @@ a.card:hover .icon::before,a.card:hover .icon::after,.svc:hover .icon::before,.s
 .device{position:relative;z-index:1;transform-origin:35% 50%}
 .device:hover{transform:perspective(1400px) rotateY(0) rotateX(0) scale(1.14);z-index:5}
 @media(max-width:860px){.device:hover{transform:scale(1.04)}}
+/* Hover: every orbit lights up in the brand teal with a soft glow, and its star turns teal and sets off */
+a.card:hover .icon,.svc:hover .icon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C13 8 16 11 22.5 12 16 13 13 16 12 22.5 11 16 8 13 1.5 12 8 11 11 8 12 1.5Z' fill='%2305C6AF' stroke='%23022121' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+a.card:hover .icon::before,a.card:hover .icon::after,.svc:hover .icon::before,.svc:hover .icon::after{border-color:#05C6AF;box-shadow:0 0 7px rgba(5,198,175,.35)}
