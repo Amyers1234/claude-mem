@@ -118,14 +118,16 @@
 
   /* Orbit scene: the helpers ride the planet's own ring in the logo.
      In the artwork the ring is an ellipse centred at 49.8% across and 53.5% down, 46.9% of the image width
-     across (half-width), 9% tall (half-height), tilted 20.7 degrees. On the back half a helper passes behind the
-     planet and its name fades; on the front half it crosses in front. */
+     across (half-width), 9% tall (half-height), tilted 20.7 degrees. The planet itself is a disc centred at 49.8% across,
+     54.6% down, radius 30.1% of the width. On the far half of the ring a helper is masked by that disc, so it
+     slides behind the planet's edge and comes back out the other side; on the near half it crosses in front. */
   const scene = document.getElementById("scene");
   const NS = "http://www.w3.org/2000/svg";
   const helpers = ["Email replies", "Booking reminders", "Invoice nudges", "Monday report"];
   const SPEED = 0.14, RING = { x: 0.4979, y: 0.5354, rx: 0.4694, ry: 0.09, tilt: -20.7 * Math.PI / 180 };
+  const PLANET = { x: 0.4976, y: 0.5464, r: 0.301 };
   const cosT = Math.cos(RING.tilt), sinT = Math.sin(RING.tilt);
-  let W = 0, H = 0, ox = 0, oy = 0, rx = 0, ry = 0, narrow = false, svg, back, front, nodes = [], phase = 0.5;
+  let W = 0, H = 0, ox = 0, oy = 0, rx = 0, ry = 0, narrow = false, svg, layer, nodes = [], phase = 0.5;
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   const build = () => {
     W = scene.clientWidth; H = scene.clientHeight; if (!W || !H) return;
@@ -135,14 +137,19 @@
     ox = ix + pw * RING.x; oy = iy + ph * RING.y; rx = pw * RING.rx; ry = pw * RING.ry;
     scene.innerHTML = "";
     svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
-    back = el("g", {}); front = el("g", {});
-    svg.append(back, el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: ix, y: iy, width: pw, height: ph }), front);
+    /* Mask that hides whatever is over the planet disc: used on the far half of the ring */
+    const mask = el("mask", { id: "behind-planet", maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H });
+    mask.append(el("rect", { x: 0, y: 0, width: W, height: H, fill: "#fff" }),
+      el("circle", { cx: ix + pw * PLANET.x, cy: iy + ph * PLANET.y, r: pw * PLANET.r, fill: "#000" }));
+    const defs = el("defs", {}); defs.appendChild(mask);
+    layer = el("g", {});
+    svg.append(defs, el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: ix, y: iy, width: pw, height: ph }), layer);
     nodes = helpers.map((label, i) => {
       const g = el("g", { class: "sat" + (i === 1 ? " spark" : "") });
       g.appendChild(el("circle", { r: 9, class: "halo" }));
       g.appendChild(el("circle", { r: 4.5, class: "core" }));
       const tx = el("text", {}); tx.textContent = label; g.appendChild(tx);
-      return g;
+      const wrap = el("g", {}); wrap.appendChild(g); layer.appendChild(wrap); return g;
     });
     scene.appendChild(svg);
     frame(performance.now());
@@ -155,18 +162,23 @@
     nodes.forEach((g, i) => {
       const a = phase + i * Math.PI / 2, c = Math.cos(a), s = Math.sin(a);
       const x0 = rx * c, y0 = ry * s, x = ox + x0 * cosT - y0 * sinT, y = oy + x0 * sinT + y0 * cosT;
-      const behind = s < 0; /* the upper (far) half of the ring runs behind the planet */
-      g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
-      g.classList.toggle("behind", behind);
-      const parent = behind ? back : front;
-      if (g.parentNode !== parent) parent.appendChild(g);
-      /* Names sit just below the ring as helpers pass in front, centred on a phone */
+      /* The far half (s < 0) is masked by the planet. The switch happens at the ring's tips, which sit well
+         outside the planet, so nothing pops. A little perspective: smaller and softer at the back. */
+      const depth = (s + 1) / 2, k = 0.78 + 0.22 * depth;
+      g.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`);
+      g.style.opacity = (0.7 + 0.3 * depth).toFixed(3);
+      /* The mask sits on an untransformed wrapper so it stays in scene coordinates */
+      if (s < 0) g.parentNode.setAttribute("mask", "url(#behind-planet)"); else g.parentNode.removeAttribute("mask");
+      /* Keep the nearest helper drawn on top */
+      g.dataset.z = s;
+      /* Names sit centred just below each helper */
       const tx = g.lastChild;
-      if (narrow) { tx.setAttribute("x", 0); tx.setAttribute("y", 26); tx.setAttribute("text-anchor", "middle"); }
-      else { tx.setAttribute("x", c >= 0 ? 14 : -14); tx.setAttribute("y", 24); tx.setAttribute("text-anchor", c >= 0 ? "start" : "end"); }
+      tx.setAttribute("x", 0); tx.setAttribute("y", narrow ? 26 : 28); tx.setAttribute("text-anchor", "middle");
     });
   };
-  const loop = now => { if (svg) frame(now); requestAnimationFrame(loop); };
+  const order = () => nodes.slice().sort((a, b) => a.dataset.z - b.dataset.z).forEach(g => layer.appendChild(g.parentNode));
+  let tick = 0;
+  const loop = now => { if (svg) { frame(now); if (++tick % 15 === 0) order(); } requestAnimationFrame(loop); };
   const sceneRO = new ResizeObserver(build); sceneRO.observe(scene);
   if (!reduce) requestAnimationFrame(loop);
 }
