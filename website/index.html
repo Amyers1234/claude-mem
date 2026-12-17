@@ -41,7 +41,7 @@
     </div>
     <div class="service-list">
       <a class="svc" href="automations.html"><div class="icon"></div><div><h3>Automations</h3><p>Helpers that draft email replies, send reminders and chase invoices, so your team doesn't have to.</p></div><span class="go" aria-hidden="true"></span></a>
-      <a class="svc" href="dashboards.html"><div class="icon plum"></div><div><h3>Dashboards</h3><p>Sales, bookings, jobs and reviews on one screen, pulled from the apps you already use.</p></div><span class="go" aria-hidden="true"></span></a>
+      <a class="svc" href="dashboards.html"><div class="icon blush"></div><div><h3>Dashboards</h3><p>Sales, bookings, jobs and reviews on one screen, pulled from the apps you already use.</p></div><span class="go" aria-hidden="true"></span></a>
       <a class="svc" href="workshops.html"><div class="icon gold"></div><div><h3>Workshops</h3><p>Hands-on sessions in plain English. Bring your laptop and leave with something working.</p></div><span class="go" aria-hidden="true"></span></a>
     </div>
   </div>
@@ -53,7 +53,6 @@
       <h2>Your whole business, on one screen</h2>
       <p>Here's a dashboard we built for a landscaping company: today's jobs, who's out, new quotes from email and unpaid invoices. Click in and look around.</p>
       <a class="btn pink" href="gouda-grounds-hq.html">Open the live example</a>
-      <ul class="show-list" id="show-list"></ul>
     </div>
     <a class="device" href="gouda-grounds-hq.html" aria-label="Open the Gouda Grounds HQ example dashboard">
       <div class="device-bar" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -76,9 +75,9 @@
   <div class="wrap">
     <div class="head"><h2>How it works</h2><p>No big project and no jargon. You stay in charge the whole way.</p></div>
     <ol class="steps">
-      <li><div class="icon" data-i="coffee"></div><span class="n">Step 1</span><h3>We have coffee</h3><p>You show us your week. We point out the two or three things a helper could take off your plate.</p></li>
-      <li><div class="icon plum" data-i="laptop"></div><span class="n">Step 2</span><h3>We set it up</h3><p>We connect the apps you already use. Most helpers are running within a week.</p></li>
-      <li><div class="icon gold" data-i="check"></div><span class="n">Step 3</span><h3>We show you how</h3><p>Your team learns it with us, then we stick around until it feels easy.</p></li>
+      <li><div class="icon" data-i="coffee"></div><h3>We have coffee</h3><p>You show us your week. We point out the two or three things a helper could take off your plate.</p></li>
+      <li><div class="icon blush" data-i="laptop"></div><h3>We set it up</h3><p>We connect the apps you already use. Most helpers are running within a week.</p></li>
+      <li><div class="icon gold" data-i="check"></div><h3>We show you how</h3><p>Your team learns it with us, then we stick around until it feels easy.</p></li>
     </ol>
   </div>
 </section>
@@ -99,8 +98,6 @@
   document.querySelectorAll(".svc .icon").forEach((el, i) => el.innerHTML = ic(["spark", "chart", "users"][i]));
   document.querySelectorAll(".svc .go").forEach(el => el.innerHTML = ic("arrow"));
   document.querySelectorAll(".steps .icon").forEach(el => el.innerHTML = ic(el.dataset.i));
-  document.getElementById("show-list").innerHTML = DASHBOARDS.filter(d => !d.live).slice(0, 4)
-    .map(d => `<li><a href="dashboard.html#${d.id}">${esc(d.name)}${ic("arrow")}</a></li>`).join("");
 
   /* Starfield: uneven ink flecks, some of which twinkle */
   let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;

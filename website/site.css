@@ -310,10 +310,6 @@ a.card:hover .shot img{transform:scale(1.02)}
 .show-copy{display:grid;gap:20px;justify-items:start}
 .show-copy h2{font-size:clamp(30px,3.8vw,46px)}
 .show-copy p{opacity:.78;font-size:18px;max-width:42ch}
-.show-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:2px;width:100%}
-.show-list a{display:flex;align-items:center;justify-content:space-between;padding:12px 0;opacity:.8;font-weight:500;transition:opacity .2s,color .2s}
-.show-list a:hover{opacity:1;color:var(--plum)}
-.show-list svg{width:18px;height:18px}
 .device{display:block;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(2,201,179,.6),0 0 40px rgba(2,201,179,.18),0 40px 80px rgba(0,0,0,.45);transform:perspective(1400px) rotateY(-9deg) rotateX(3deg);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .device:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
 .device-bar{display:flex;gap:6px;padding:10px 14px;background:#EEF0EA}
@@ -400,8 +396,7 @@ h2 em.pink{color:#D9087C}
 @media(max-width:860px){.device:hover{transform:scale(1.04)}}
 /* Hover: the orbit keeps its color; only the star sets off around it */
 a.card:hover .icon,.svc:hover .icon{animation-play-state:running}
-/* A little pink, kept small: some icon orbits, the step labels, and the arrows on links */
+/* A little pink, kept small: some icon orbits and the arrows on links */
 .icon.blush{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C13 8 16 11 22.5 12 16 13 13 16 12 22.5 11 16 8 13 1.5 12 8 11 11 8 12 1.5Z' fill='%23F90F8E' stroke='%23022121' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .icon.blush::before,.icon.blush::after{border-color:#F90F8E}
-.steps .n{color:#D9087C}
-.link svg,.show-list svg{color:#F90F8E}
+.link svg{color:#F90F8E}

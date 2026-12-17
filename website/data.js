@@ -103,7 +103,7 @@ window.AUTOMATIONS = [
     get: ["Drafts waiting in your inbox, ready to edit", "A short list of your most common questions", "A 30-minute walkthrough with your team"]
   },
   {
-    id: "booking-reminders", name: "Booking reminders", cat: "Scheduling", icon: "calendar", tint: "plum",
+    id: "booking-reminders", name: "Booking reminders", cat: "Scheduling", icon: "calendar", tint: "blush",
     summary: "Friendly texts the day before each appointment, with an easy way to reschedule.",
     saves: "2 to 3 hrs", setup: "3 days", apps: ["Square Appointments", "Google Calendar", "Text messages"],
     steps: [["calendar", "Someone books", "The appointment lands in your calendar."], ["phone", "A reminder goes out", "A text the day before, in your words."], ["refresh", "They confirm or move it", "Changes update your calendar on their own."]],
@@ -117,7 +117,7 @@ window.AUTOMATIONS = [
     get: ["A thank-you note in your voice", "One link to your review page", "Alerts for any review under 4 stars"]
   },
   {
-    id: "invoice-nudges", name: "Invoice nudges", cat: "Money", icon: "dollar", tint: "blush",
+    id: "invoice-nudges", name: "Invoice nudges", cat: "Money", icon: "dollar", tint: "sherbet",
     summary: "Polite follow-ups on unpaid invoices so you never have to send the awkward email.",
     saves: "1 to 3 hrs", setup: "3 days", apps: ["QuickBooks", "Xero", "Email"],
     steps: [["dollar", "An invoice goes out", "Same day the job is finished."], ["clock", "It goes unpaid", "After 7 days, a kind reminder is sent."], ["check", "You get paid", "It stops as soon as the invoice is paid."]],
