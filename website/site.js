@@ -37,7 +37,7 @@ const section = { "dashboard.html": "dashboards.html", "automation.html": "autom
 const nav = document.querySelector("[data-nav]");
 if (nav) {
   nav.className = "nav";
-  nav.innerHTML = `<div class="wrap"><a class="brand" href="index.html" aria-label="Orbit Northwest home"><img src="assets/logo-lockup-dark-bg.png" alt="Orbit Northwest" width="190" height="60"></a>
+  nav.innerHTML = `<div class="wrap"><a class="brand" href="index.html" aria-label="Orbit Northwest home"><img src="assets/orbit-nw-horizontal-dark-bg.png" alt="Orbit NW" width="600" height="185"></a>
   <ul>${S.nav.map(n => `<li><a href="${n.href}"${n.href === section ? ' aria-current="page"' : ""}>${n.label}</a></li>`).join("")}<li class="m-cta"><a href="contact.html">Let's talk</a></li></ul>
   <a class="btn pink cta" href="contact.html">Let's talk</a>
   <button class="menu-btn" aria-label="Open menu" aria-expanded="false">${ic("menu")}</button></div>`;
@@ -47,7 +47,7 @@ if (nav) {
 const foot = document.querySelector("[data-footer]");
 if (foot) {
   foot.className = "footer";
-  foot.innerHTML = `<div class="wrap"><img class="badge" src="assets/badge-cream.png" alt="Orbit NW Co. badge" width="132" height="132">
+  foot.innerHTML = `<div class="wrap"><img class="badge" src="assets/orbit-nw-logo-dark-bg.png" alt="Orbit NW logo" width="600" height="600">
   <div><h4>Explore</h4><ul>${S.nav.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join("")}</ul></div>
   <div><h4>Popular</h4><ul>${A.slice(0, 4).map(a => `<li><a href="automation.html#${a.id}">${esc(a.name)}</a></li>`).join("")}</ul></div>
   <div><h4>Say hi</h4><ul><li><a href="contact.html">Send us a message</a></li><li>${esc(S.email)}</li><li>${esc(S.phone)}</li><li>${esc(S.area)}</li></ul></div>
