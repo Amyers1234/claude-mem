@@ -146,8 +146,8 @@
     narrow = W < 520;
     /* The planet floats a little above the glowing horizon line (the scene's bottom edge), and its mirror image
        hangs the same distance below the line on the grid floor, like a reflection on still water */
-    const LIFT = 0.14;
-    const pw = Math.min(W * (narrow ? 0.72 : 0.76), H / (1 + LIFT) * 0.97 * 840 / 701), ph = pw * 701 / 840;
+    const LIFT = 0.17;
+    const pw = Math.min(W * (narrow ? 0.78 : 0.84), H / (1 + LIFT) * 0.98 * 840 / 701), ph = pw * 701 / 840;
     const gap = ph * LIFT, ix = (W - pw) / 2, iy = H - ph - gap;
     scene.innerHTML = "";
     svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
@@ -160,8 +160,8 @@
        grid floor that fades out a short way below the line */
     const glow = el("radialGradient", { id: "base-glow" });
     glow.append(el("stop", { offset: 0, "stop-color": "#05C6AF", "stop-opacity": 0.45 }), el("stop", { offset: 1, "stop-color": "#05C6AF", "stop-opacity": 0 }));
-    const fade = el("linearGradient", { id: "reflect-fade", gradientUnits: "userSpaceOnUse", x1: 0, y1: H, x2: 0, y2: H + gap + ph * 0.5 });
-    fade.append(el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": 0.42 }), el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }));
+    const fade = el("linearGradient", { id: "reflect-fade", gradientUnits: "userSpaceOnUse", x1: 0, y1: H, x2: 0, y2: H + gap + ph * 0.75 });
+    fade.append(el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": 0.5 }), el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }));
     const rmask = el("mask", { id: "reflect-mask", maskUnits: "userSpaceOnUse", x: -W, y: H, width: 3 * W, height: 2 * ph });
     rmask.appendChild(el("rect", { x: -W, y: H, width: 3 * W, height: 2 * ph, fill: "url(#reflect-fade)" }));
     defs.append(glow, fade, rmask);
