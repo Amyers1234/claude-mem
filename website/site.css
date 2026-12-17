@@ -113,7 +113,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 a.card h3{transition:color .2s}
 a.card:hover h3{color:var(--deep-pine)}
 .night a.card:hover h3{color:var(--teal)}
-a.card:hover .icon::before,a.card:hover .icon::after{border-color:var(--pink);box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink),0 0 14px rgba(248,3,145,.45);transform:rotate(-16deg) scale(1.06)}
 a.card:hover .link svg{transform:translateX(4px)}
 .card h3{font-size:20px}
 .card p{color:var(--basalt);font-size:16px}
@@ -304,7 +303,6 @@ a.card:hover .shot img{transform:scale(1.02)}
 .svc .go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:transform .25s,background .25s}
 .svc .go svg{width:20px;height:20px}
 .svc:hover .go{background:var(--ink);color:var(--cream);transform:translateX(4px)}
-.svc:hover .icon::before,.svc:hover .icon::after{border-color:var(--pink)}
 @media(max-width:860px){.services{grid-template-columns:1fr}.services-head{position:static}.svc{padding:20px 4px;gap:18px}.svc .go{display:none}}
 
 .showcase{position:relative}
@@ -347,7 +345,7 @@ a.card:hover .shot img{transform:scale(1.02)}
 
 /* Icons: just the symbol in fine ink line, inside a teal orbit with a little star riding on it (the four-point star
    from the logo). The orbit is drawn like the logo's ring in perspective: thick at the two ends, thin across the
-   middle. On hover the orbit lights up teal and the star sets off around it; it pauses wherever it is when you leave. */
+   middle. On hover the star sets off around the orbit; it pauses wherever it is when you leave. */
 .icon,.icon.plum,.icon.gold,.icon.blush,.icon.sherbet{width:84px;height:56px;margin:8px 0 6px;box-shadow:none;border-radius:0;color:var(--ink);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C13 8 16 11 22.5 12 16 13 13 16 12 22.5 11 16 8 13 1.5 12 8 11 11 8 12 1.5Z' fill='%2305C6AF' stroke='%23022121' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 50.5px 5.3px/13px 13px no-repeat;
   animation:star-orbit 7s linear infinite paused}
@@ -355,8 +353,6 @@ a.card:hover .shot img{transform:scale(1.02)}
 .icon svg{width:30px;height:30px;stroke-width:1.6}
 .icon::before,.icon::after{inset:14px 2px;border-style:solid;border-color:#05C6AF;border-width:1.5px 4.5px;box-shadow:none}
 .night .icon,.night .icon.plum,.night .icon.gold{color:var(--cream)}
-a.card:hover .icon::before,a.card:hover .icon::after,.svc:hover .icon::before,.svc:hover .icon::after{border-color:var(--pink);box-shadow:0 0 8px rgba(249,15,142,.28);transform:rotate(-16deg)}
-a.card:hover .icon,.svc:hover .icon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C13 8 16 11 22.5 12 16 13 13 16 12 22.5 11 16 8 13 1.5 12 8 11 11 8 12 1.5Z' fill='%23F90F8E' stroke='%23022121' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");animation-play-state:running}
 @media(prefers-reduced-motion:reduce){.icon{animation:none}}
 .icon::after{z-index:2}
 
@@ -382,8 +378,6 @@ h2 em.pink{color:#D9087C}
 .icon.plum::before,.icon.plum::after,.icon.blush::before,.icon.blush::after{border-color:#6B4A7A}
 .icon.gold,.icon.sherbet{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C13 8 16 11 22.5 12 16 13 13 16 12 22.5 11 16 8 13 1.5 12 8 11 11 8 12 1.5Z' fill='%23FBB341' stroke='%23022121' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .icon.gold::before,.icon.gold::after,.icon.sherbet::before,.icon.sherbet::after{border-color:#F2A427}
-a.card:hover .icon,.svc:hover .icon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C13 8 16 11 22.5 12 16 13 13 16 12 22.5 11 16 8 13 1.5 12 8 11 11 8 12 1.5Z' fill='%23F90F8E' stroke='%23022121' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
-a.card:hover .icon::before,a.card:hover .icon::after,.svc:hover .icon::before,.svc:hover .icon::after{border-color:var(--pink)}
 
 /* A purple section just above the footer melts into it too */
 .footer.after-plum{background:linear-gradient(var(--plum),var(--ink) clamp(120px,14vw,200px))}
@@ -404,6 +398,5 @@ a.card:hover .icon::before,a.card:hover .icon::after,.svc:hover .icon::before,.s
 .device{position:relative;z-index:1;transform-origin:35% 50%}
 .device:hover{transform:perspective(1400px) rotateY(0) rotateX(0) scale(1.14);z-index:5}
 @media(max-width:860px){.device:hover{transform:scale(1.04)}}
-/* Hover: every orbit lights up in the brand teal with a soft glow, and its star turns teal and sets off */
-a.card:hover .icon,.svc:hover .icon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5C13 8 16 11 22.5 12 16 13 13 16 12 22.5 11 16 8 13 1.5 12 8 11 11 8 12 1.5Z' fill='%2305C6AF' stroke='%23022121' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
-a.card:hover .icon::before,a.card:hover .icon::after,.svc:hover .icon::before,.svc:hover .icon::after{border-color:#05C6AF;box-shadow:0 0 7px rgba(5,198,175,.35)}
+/* Hover: the orbit keeps its color; only the star sets off around it */
+a.card:hover .icon,.svc:hover .icon{animation-play-state:running}
