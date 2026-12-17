@@ -275,18 +275,16 @@ a.card:hover .shot img{transform:scale(1.02)}
 .orbit-scene{position:relative;height:clamp(340px,38vw,540px);animation:fadein 1.4s .2s both}
 @keyframes fadein{from{opacity:0}}
 .orbit-scene svg{position:absolute;inset:0;overflow:visible}
-.orb{fill:none;stroke:#FCF4E3;stroke-width:1}
-.orb.back{opacity:.16}
-.orb.front{opacity:.42}
 .sat .core{fill:#FCF4E3}
 .sat .halo{fill:rgba(2,201,179,.22)}
 .sat.spark .core{fill:var(--pink)}
 .sat.spark .halo{fill:rgba(249,15,142,.22)}
 .sat text{font:500 13px var(--f-body);fill:#FCF4E3;paint-order:stroke;stroke:#03201F;stroke-width:5px;stroke-linejoin:round;transition:opacity .4s}
-.sat.behind{opacity:.45}
+.sat{transition:opacity .8s}
+.sat.behind{opacity:0}
 .sat.behind text{opacity:0}
 .hx .horizon{margin-top:clamp(8px,2vw,24px);height:clamp(80px,9vw,120px)}
-@media(max-width:820px){.hx-grid{grid-template-columns:1fr}.orbit-scene{height:clamp(240px,62vw,380px);order:2;margin-inline:-8px}}
+@media(max-width:820px){.hx-grid{grid-template-columns:1fr}.orbit-scene{height:clamp(300px,84vw,440px);order:2}}
 @media(prefers-reduced-motion:reduce){.hx h1 .ln,.hx .lede,.hx .actions,.orbit-scene,.hx-stars i.tw{animation:none}}
 
 .tools{padding:28px var(--gut-r) 28px var(--gut-l);background:var(--cream)}
