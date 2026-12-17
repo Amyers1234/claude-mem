@@ -145,9 +145,9 @@
     layer = el("g", {});
     svg.append(defs, el("image", { href: "assets/orbit-nw-icon-dark-bg.png", x: ix, y: iy, width: pw, height: ph }), layer);
     nodes = helpers.map((label, i) => {
-      const g = el("g", { class: "sat" + (i === 1 ? " spark" : "") });
-      g.appendChild(el("circle", { r: 9, class: "halo" }));
-      g.appendChild(el("circle", { r: 4.5, class: "core" }));
+      const g = el("g", { class: "sat " + ["teal", "pink", "gold", "plum"][i] }); /* one brand color per helper */
+      g.appendChild(el("circle", { r: 11, class: "halo" }));
+      g.appendChild(el("circle", { r: 5.5, class: "core" }));
       const tx = el("text", {}); tx.textContent = label; g.appendChild(tx);
       const wrap = el("g", {}); wrap.appendChild(g); layer.appendChild(wrap); return g;
     });
