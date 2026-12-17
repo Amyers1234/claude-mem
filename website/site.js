@@ -70,13 +70,14 @@ document.querySelectorAll(".hero").forEach(h => {
   h.prepend(st);
 });
 
-/* One continuous page: where a dark section meets a light one, feather the edge into the cream */
+/* One continuous page: where a dark section meets a light one, its edge is faded out with a mask (see site.css),
+   so the dark simply thins away into whatever cream and color wash lies behind it, with no line anywhere */
 {
   const parts = [...document.body.children].filter(e => /^(HEADER|SECTION|FOOTER)$/.test(e.tagName) && !e.hidden);
   const dark = e => e.matches(".hx,.hero,.night,.plum,.footer");
   parts.forEach((e, i) => {
     if (!dark(e)) return;
-    const add = side => { const f = document.createElement("div"); f.className = "feather " + side; f.setAttribute("aria-hidden", "true"); e.appendChild(f); e.classList.add("has-f" + side); };
+    const add = side => e.classList.add("has-f" + side);
     if (parts[i - 1] && !dark(parts[i - 1])) add("t");
     if (parts[i + 1] && !dark(parts[i + 1])) add("b");
   });
