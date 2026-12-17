@@ -84,11 +84,11 @@
 <section class="band">
   <div class="wrap">
     <div class="head"><h2>How it works</h2><p>No big project and no jargon. You stay in charge the whole way.</p></div>
-    <div class="flow" style="--n:3">
-      <div class="stop"><div class="dot" data-i="users"></div><h4>We have coffee</h4><p>You show us your week. We point out the two or three things a helper could take off your plate.</p></div>
-      <div class="stop"><div class="dot" data-i="wrench"></div><h4>We set it up</h4><p>We connect the apps you already use. Most helpers are running within a week.</p></div>
-      <div class="stop"><div class="dot" data-i="check"></div><h4>We show you how</h4><p>Your team learns it with us, then we stick around until it feels easy.</p></div>
-    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>We have coffee</h3><p>You show us your week. We point out the two or three things a helper could take off your plate.</p></li>
+      <li><span class="n">2</span><h3>We set it up</h3><p>We connect the apps you already use. Most helpers are running within a week.</p></li>
+      <li><span class="n">3</span><h3>We show you how</h3><p>Your team learns it with us, then we stick around until it feels easy.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -107,7 +107,6 @@
   document.getElementById("auto-preview").innerHTML = AUTOMATIONS.slice(0, 3).map(autoCard).join("");
   document.querySelectorAll(".svc .icon").forEach((el, i) => el.innerHTML = ic(["spark", "chart", "users"][i]));
   document.querySelectorAll(".svc .go").forEach(el => el.innerHTML = ic("arrow"));
-  document.querySelectorAll(".flow .dot").forEach(el => el.innerHTML = ic(el.dataset.i));
   document.getElementById("show-list").innerHTML = DASHBOARDS.filter(d => !d.live).slice(0, 4)
     .map(d => `<li><a href="dashboard.html#${d.id}">${esc(d.name)}${ic("arrow")}</a></li>`).join("");
 

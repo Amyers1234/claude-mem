@@ -398,3 +398,9 @@ a.card:hover .icon::before,a.card:hover .icon::after,.svc:hover .icon::before,.s
 .ink-floor{position:absolute;inset:0;display:block;overflow:visible}
 .hx::after,.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.16;mix-blend-mode:soft-light;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* How it works, kept quiet: three numbered steps side by side, no line, no glow */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.steps .n{display:block;font:500 15px var(--f-body);color:var(--pine);margin-bottom:10px}
+.steps h3{font-size:20px;margin-bottom:8px}
+.steps p{color:var(--basalt);max-width:34ch}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
